@@ -4,9 +4,11 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 6.5 · Endogenous Exploration & Viability](docs/STAGE-6.5.md). Independent histories for profiles 1–6, 46, 55 and 65. The passive control retains more stock. Research bench only. No official genesis.
+**Status** — [Stage 6.6 · Integrated Viability & Self-Maintenance Audit](docs/STAGE-6.6.md). Independent histories for profiles 1–6, 46, 55 and 65. The passive control retains more stock. Research bench only. No official genesis.
 
 ## Start here
+
+For **Stage 6.6**, run **AUDIT66.bat** on Windows with Python 3.11+ to check the published evidence and display the comparison. The [audit report](docs/STAGE-6.6.md) includes instructions for a fresh offline replication. This release keeps the existing controllers and histories intact. STAGE65.bat still launches the organism.
 
 For **Stage 6.5**, extract to a writable folder and open **STAGE65.bat** with Python 3.11+ on Windows. Press “Запустити”. Watch the first trial at cut 47 on the default run. Stop the console before **AUDIT65.bat**. [Results, failure analysis and controls](docs/STAGE-6.5.md).
 
@@ -77,6 +79,8 @@ py -3 -m src.mykyta --db runs/demo.sqlite --cuts 0
 Use a new database filename for an independent run. Keep the database private.
 
 ## Start here
+
+For **Stage 6.6**, run **AUDIT66.bat** on Windows with Python 3.11+ to check the published evidence and display the comparison. The [audit report](docs/STAGE-6.6.md) includes instructions for a fresh offline replication. This release keeps the existing controllers and histories intact. STAGE65.bat still launches the organism.
 
 For **Stage 6.5**, extract to a writable folder and open **STAGE65.bat** with Python 3.11+ on Windows. Press “Запустити”. Watch the first trial at cut 47 on the default run. Stop the console before **AUDIT65.bat**. [Results, failure analysis and controls](docs/STAGE-6.5.md).
 
