@@ -1,0 +1,15 @@
+# Stage 5 · Endogenous self-maintenance · bench protocol 1
+
+Frozen locally before panel execution. Parent 64623c3. Source obligations are SM §§13.4, 14B, UO §§4–5, QTC acquisition cost, MFSR-2/4/9 and the project evidence ladder. No inferential statistics or genesis decision.
+
+Does updating a functional dependency from paid interventions preserve more of the existing organism's work after an unannounced switch? A regulator leaks up to two unreserved units per tick when the relevant channel expires. X, Y and Z wear together. One channel controls leakage at a time. Standard service may also address one channel at the same price. Its restoration lasts 48 ticks. Two hidden rewirings, each at a seed-dependent time in [500,699] and [1400,1599]. No switch signal or channel identity reaches the policy. The world, available actions, prior driver, goals, tariff, restoration recipe, initial stocks and induction rule are supplied. The channel assignment and its revisions must come from experience.
+
+Primary panel: seeds 501–506, stock 100, 3000 scheduled cuts each. Linked Track histories with one midpoint restart and full replay. All arms see the same weather, opportunities and wear law at equal cut indices. Pair by seed. Never delete a terminal history. Fixed horizon packet service = packets / 1500 including missed opportunities after death. Post-change service starts at the first switch and uses all remaining even cuts. Report terminal time, stock, total costs, leakage, interventions and coverage separately.
+
+- Adaptive uses the latest positive intervention and retires contradicted dependencies. Frozen uses the first supported role for prevention and during leaks. Both start by trying expired channels. Cross both with live and disconnected auxiliary restoration, retaining standard service and fees (SM 13.4). Report survival interaction and all cells. Sham may alter subsequent observations and decisions.
+- Direct rotates on leaks, without learning a role. Blanket services every expiring channel. Compare both under live restoration. Include a stable-role adaptive control. No tuning on these outcomes.
+- Functional acquisition criterion: on at least 5/6 switching starts adaptive must survive and identify the current role within 100 cuts of each change from observations, then execute preventive maintenance of that role before the next change or end. Observer-only truth scores this. A failure, including missed exposure after death, counts against the threshold.
+- Practical service advantage requires at least 0.05 mean absolute post-change improvement over frozen AND each simple live comparator. Below this threshold report no demonstrated service advantage against that rival. No post-hoc stock substitution. Report stock differences descriptively.
+- Secondary endurance: seed 201, adaptive live, 100000 cuts. This exercises durability and the long tail of a fixed world. No extrapolation to open environments.
+
+The old renewal argument assumes no extra drains. Report all Stage 5 actions as outside its unconditional guarantee. Keep the original reserve gate for the nominal world and retain failure cases.
