@@ -11,9 +11,11 @@ from .store import Bench
 from .world import World
 from .reflect import Reflect
 from .boundary import Boundary
+from .conformance import Governed
 
 PROFILES = {1: (Bench, driver.propose), 2: (World, explorer.propose),
-            3: (Reflect, mind.propose), 4: (Boundary, individuate.propose)}
+            3: (Reflect, mind.propose), 4: (Boundary, individuate.propose),
+            46: (Governed, individuate.propose)}
 FORMAT = 45
 EVERY = 128
 

@@ -1,7 +1,7 @@
 name: Bench verification
 on:
   push:
-    branches: [main, 'stage-1/bench', 'stage-2/world', 'stage-3/reflection', 'stage-4/boundaries', 'stage-4.5/integration']
+    branches: [main, 'stage-1/bench', 'stage-2/world', 'stage-3/reflection', 'stage-4/boundaries', 'stage-4.5/integration', 'stage-4.6/conformance']
   workflow_dispatch:
 permissions:
   contents: read
