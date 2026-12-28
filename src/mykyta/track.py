@@ -20,12 +20,14 @@ from .selfmodel import Causal
 from . import causal
 from .contingent import Contingent
 from . import exploration
+from .reflection7 import Reflective
+from . import strategy
 
 PROFILES = {1: (Bench, driver.propose), 2: (World, explorer.propose),
             3: (Reflect, mind.propose), 4: (Boundary, individuate.propose),
             46: (Governed, individuate.propose), 5: (Maintenance, upkeep.propose),
             55: (Uncertainty, hypotheses.propose), 6: (Causal, causal.propose),
-            65: (Contingent, exploration.propose)}
+            65: (Contingent, exploration.propose), 7: (Reflective, strategy.propose)}
 FORMAT = 45
 EVERY = 128
 

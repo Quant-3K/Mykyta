@@ -6,7 +6,9 @@ import sys
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     packet = json.load(sys.stdin)
-    if packet.get("rule") in ("fixed","contingent"):
+    if "review" in packet:
+        from src.mykyta.strategy import propose
+    elif packet.get("rule") in ("fixed","contingent"):
         from src.mykyta.exploration import propose
     elif "self_model" in packet:
         from src.mykyta.causal import propose

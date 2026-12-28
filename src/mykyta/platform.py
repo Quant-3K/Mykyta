@@ -22,19 +22,19 @@ def main():
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--stock", type=int)
     parser.add_argument("--require-policy", action="store_true")
-    parser.add_argument("--rule", choices=("adaptive", "frozen", "direct", "blanket", "active", "passive", "value", "fixed", "contingent"))
+    parser.add_argument("--rule", choices=("adaptive", "frozen", "direct", "blanket", "active", "passive", "value", "fixed", "contingent", "reflective", "shadow"))
     parser.add_argument("--sham", action="store_true")
     parser.add_argument("--stable-role", action="store_true")
     parser.add_argument("--fee", type=int, choices=(0, 3))
     args = parser.parse_args()
-    if args.fee is not None and (args.action != "new" or args.profile not in (55, 6, 65)):
-        parser.error("--fee requires new --profile 55 or 6 or 65")
-    if (args.rule or args.sham or args.stable_role) and (args.action != "new" or args.profile not in (5, 55, 6, 65)):
-        parser.error("Use new --profile 5 or 55 or 6 or 65")
+    if args.fee is not None and (args.action != "new" or args.profile not in (55, 6, 65, 7)):
+        parser.error("--fee requires new --profile 55 or 6 or 65 or 7")
+    if (args.rule or args.sham or args.stable_role) and (args.action != "new" or args.profile not in (5, 55, 6, 65, 7)):
+        parser.error("Use new --profile 5 or 55 or 6 or 65 or 7")
     if args.require_policy and args.action != "audit":
         parser.error("--require-policy is for full audit")
-    if args.stock is not None and (args.action != "new" or args.profile not in (5, 46, 55, 6, 65)):
-        parser.error("Use --stock with new --profile 5, 46 or 55 or 6 or 65")
+    if args.stock is not None and (args.action != "new" or args.profile not in (5, 46, 55, 6, 65, 7)):
+        parser.error("Use --stock with new --profile 5, 46 or 55 or 6 or 65 or 7")
     start = time.monotonic()
     if args.action != "new" and not args.db.is_file() and args.action != "open":
         parser.error(f"Missing history: {args.db}. Start MYKYTA.bat first or specify an existing database.")
@@ -53,6 +53,9 @@ def main():
         if args.action == "open" and args.profile == 1:
             parser.error("Profile 1 is headless. Use new then run.")
         params = {} if args.stock is None else {"stock": args.stock}
+        if args.profile == 7:
+            params.update(rule=args.rule or "reflective", fee=3 if args.fee is None else args.fee,
+                          live=not args.sham, rewire=not args.stable_role)
         if args.profile == 65:
             params.update(rule=args.rule or "contingent", fee=3 if args.fee is None else args.fee,
                           live=not args.sham, rewire=not args.stable_role)
@@ -82,21 +85,23 @@ def main():
             t.run(args.cuts, args.batch)
         seq,s,chain = t.snapshot()
         details = {}
-        if t.m.schema in (5, 46, 55, 6, 65):
+        if t.m.schema in (5, 46, 55, 6, 65, 7):
             details.update(guard=s["guard"], meter=s["meter"], revision=t.m.revision)
+        if t.m.schema == 7:
+            details.update(strategy=s["strategy"])
         if t.m.schema == 65:
             details.update(exploration=s["exploration"])
-        if t.m.schema in (6, 65):
+        if t.m.schema in (6, 65, 7):
             details.update(self_model=s["self_model"])
-        if t.m.schema in (55, 6, 65):
+        if t.m.schema in (55, 6, 65, 7):
             details.update(rule=t.m.rule, live=t.m.live, fee=t.m.fee, rewire=t.m.rewire,
                            inference=s["inference"], risk=s["risk"], loss=s["plant"]["loss"])
         if t.m.schema == 5:
             details.update(rule=t.m.rule, live=t.m.live, rewire=t.m.rewire,
                            plant={k: v for k, v in s["plant"].items() if k not in ("order", "switches")})
         if args.require_policy:
-            if t.m.schema not in (5, 46, 55, 6, 65):
-                parser.error("Policy comparison requires profile 5, 46 or 55 or 6 or 65")
+            if t.m.schema not in (5, 46, 55, 6, 65, 7):
+                parser.error("Policy comparison requires profile 5, 46 or 55 or 6 or 65 or 7")
             if s["guard"]["external"]:
                 parser.error("History contains divergent proposals")
         print(json.dumps(dict(**details, profile=t.m.schema, run=t.m.run, seq=seq, cut=s["cut"],

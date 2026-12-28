@@ -1,0 +1,91 @@
+{
+  "100": {
+    "benefit": true,
+    "changed_actions": 212,
+    "contingent": {
+      "finished": 6,
+      "loss": 76,
+      "packets": 9000,
+      "stock": 6119,
+      "targeted": 873
+    },
+    "decisive": 6,
+    "first_votes": {
+      "B": 6
+    },
+    "hits": 4,
+    "mechanism": true,
+    "passive": {
+      "finished": 6,
+      "loss": 56,
+      "packets": 9000,
+      "stock": 6896,
+      "targeted": 412
+    },
+    "predictive": false,
+    "reflective": {
+      "finished": 6,
+      "loss": 66,
+      "packets": 9000,
+      "stock": 6973,
+      "targeted": 449
+    },
+    "reversals": 5,
+    "shadow": {
+      "finished": 6,
+      "loss": 102,
+      "packets": 9000,
+      "stock": 6331,
+      "targeted": 520
+    }
+  },
+  "20": {
+    "benefit": true,
+    "changed_actions": 193,
+    "contingent": {
+      "finished": 6,
+      "loss": 76,
+      "packets": 8984,
+      "stock": 5633,
+      "targeted": 873
+    },
+    "decisive": 5,
+    "first_votes": {
+      "B": 5,
+      "hold": 1
+    },
+    "hits": 3,
+    "mechanism": true,
+    "passive": {
+      "finished": 6,
+      "loss": 56,
+      "packets": 8984,
+      "stock": 6500,
+      "targeted": 412
+    },
+    "predictive": false,
+    "reflective": {
+      "finished": 6,
+      "loss": 56,
+      "packets": 8984,
+      "stock": 6784,
+      "targeted": 446
+    },
+    "reversals": 7,
+    "shadow": {
+      "finished": 6,
+      "loss": 102,
+      "packets": 8984,
+      "stock": 6191,
+      "targeted": 520
+    }
+  },
+  "endurance": {
+    "changes": 4,
+    "cut": 10000,
+    "packets": 5000,
+    "stock": 3445,
+    "targeted": 238,
+    "use": 85
+  }
+}

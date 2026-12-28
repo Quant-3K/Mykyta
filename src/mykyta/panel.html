@@ -13,6 +13,13 @@
 <div class="row"><b id="hypothesis"></b><small id="exposure"></small></div>
 <p id="feedback"></p><small id="caution"></small><p id="causal" hidden></p><div id="branch" hidden></div>
 </section>
+<section hidden id="strategy" style="margin-bottom:14px">
+<div class="row"><b>Порівняння власних стратегій</b><small id="phase7"></small></div>
+<p>A · Планування з урахуванням наслідків &nbsp; B · Пасивне обслуговування</p>
+<progress id="cycle7" max="768" value="0"></progress>
+<div class="stats" id="blocks7"></div>
+<p id="review7"></p><small id="witness7"></small>
+</section>
 <section hidden id="ports" style="margin-bottom:14px">
 <div class="row"><b>Функціональні межі · телеметрія</b><label><input type="checkbox" id="reveal"> Показати ролі симулятора</label></div>
 <div class="stats" id="netStats"></div>
@@ -117,6 +124,18 @@ function exploration(s){
  else items.push('Пробних ремонтів ще не було');
  box.textContent=items.join('  |  ');
 }
+function strategy(s){
+ const m=s.strategy,r=m.last,t=s.cut%768,shadow=s.plant.rule==='shadow';
+ el('bench').textContent='QUANT-TRIKA / BENCH 7';
+ el('strategy').hidden=false;
+ el('phase7').textContent=(shadow?'Контроль · ':'')+'Цикл '+(1+Math.floor(s.cut/768))+' · '+t+' / 768 · остання дія за стратегією '+(s.guard.last?.strategy||'—');
+ el('cycle7').value=t;
+ const rows=r?r.rows:m.rows;
+ el('blocks7').innerHTML=rows.map((v,i)=>'<section><small>Блок '+(i+1)+' · '+v.arm+'</small><strong>'+(v.valid?(v.net>0?'+':'')+v.net:'—')+'</strong><small>Пакетів '+(v.packets??'—')+'</small></section>').join('');
+ const verdict={A:'Перевага A',B:'Перевага B',hold:'Недостатньо доказів'};
+ el('review7').textContent=r?'Останнє порівняння на кроці '+r.cut+' · '+verdict[r.vote]+' · різниця B − A за запасом '+(r.delta??'—')+' і доставками '+(r.delivery??'—')+(shadow?' · контроль завжди обирає A':''):'Збираю досвід у чотирьох блоках по 128 кроків. Числа показують зміну запасу.';
+ el('witness7').textContent='Порівнянь '+m.reviews+' · змін переваги '+m.changes+' · відмінних від A допущених дій під час вибору '+m.admitted_changes+(m.witness?' · крок '+m.witness.cut+' · A → '+m.witness.A+' · B → '+m.witness.B:'');
+}
 function render(){
  const s=data.state,h=data.history,full=el('truth').checked,end=s.phase==='terminal';
  if(s.memory)reflect(s.memory);
@@ -126,7 +145,7 @@ function render(){
  el('status').textContent=end?'Ресурс вичерпано':running?'Світ активний':'Пауза';
  el('play').textContent=running?'Пауза':'Запустити';
  el('meta').textContent='Світ '+data.seed+' · Досліджено '+Object.keys(s.visits).length+' / 25';
- if(s.plant){maintenance(s.plant);if(s.inference)uncertainty(s);if(s.self_model)causal(s);if(s.exploration)exploration(s);}
+ if(s.plant){maintenance(s.plant);if(s.inference)uncertainty(s);if(s.self_model)causal(s);if(s.exploration)exploration(s);if(s.strategy)strategy(s);}
  else if(s.guard){
   el("bench").textContent="QUANT-TRIKA / BENCH 4.6";
   const label={'unassessed':'ще не оцінено','three-openings':'резерв на три відкриття','renewal':'підтверджене відновлення','uncovered':'без гарантії'};
