@@ -1,6 +1,6 @@
 # Evidence ladder
 
-All runtime milestones are NOT RUN. These labels are independent of AGE permissions.
+L1 has partial bench evidence. Full qualification remains open. L2 and later are NOT RUN. These labels are independent of AGE permissions.
 
 | Gate | Required evidence | Control |
 |---|---|---|
