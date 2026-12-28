@@ -51,10 +51,10 @@ def origin(m):
     return s
 
 
-def transition(m, s, cmd):
+def transition(m, s, cmd, **binding):
     op = cmd["op"]
     v = asdict(world.view(m, s)) if op == "propose" and s["phase"] == "ready" else None
-    event = world.transition(m, s, cmd)
+    event = world.transition(m, s, cmd, **binding)
     memory = s["memory"]
     if op == "open" and s["phase"] == "ready":
         mind.learn(memory, asdict(world.view(m, s)))

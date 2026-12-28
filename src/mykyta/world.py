@@ -125,7 +125,8 @@ def tick(m, s, action):
     return outcome
 
 
-def transition(m, s, cmd):
+def transition(m, s, cmd, *, extras=None, other_income=0):
+    prices = COST if extras is None else COST | extras
     op = cmd["op"]
     if op == "open" and s["phase"] == "opening":
         due = [r for r in s["pending"] if r["due"] == s["cut"]]
@@ -144,13 +145,13 @@ def transition(m, s, cmd):
         if (p.run, p.cut, p.job) != (v.run, v.cut, v.job):
             raise ValueError("Stale public binding")
         a = p.action
-        if a not in COST or (a in DELTAS and a not in v.exits):
+        if a not in prices or (a in DELTAS and a not in v.exits):
             result = "invalid"
-        elif COST[a] > s["stock"]:
+        elif prices[a] > s["stock"]:
             result = "unaffordable"
         else:
             result = "reserved"
-            s["reserved"] = COST[a]
+            s["reserved"] = prices[a]
             s["claim"] = dict(id=digest(asdict(p)), body=asdict(p))
         if result != "reserved":
             s["incidents"] += 1
@@ -165,13 +166,14 @@ def transition(m, s, cmd):
             action = claim["body"]["action"]
             expected = Proposal(m.run, s["cut"], f"cell-{s['cell']}", action)
             if (asdict(expected) != claim["body"] or digest(claim["body"]) != claim["id"]
-                    or s["reserved"] != COST[action]):
+                    or s["reserved"] != prices[action]):
                 raise ValueError("Changed binding")
             charge(s, s["reserved"])
-        event = dict(kind=tick(m, s, action), action=action, claim=cmd["claim"])
+        basic = action if action in COST else None
+        event = dict(kind=tick(m, s, basic), action=action, claim=cmd["claim"])
     else:
         raise ValueError("Wrong phase")
-    if (s["stock"] < s["reserved"] or s["stock"] + s["spent"] != m.stock + s["earned"]
+    if (s["stock"] < s["reserved"] or s["stock"] + s["spent"] != m.stock + s["earned"] + other_income
             or 12 * (s["collected"] - len(s["pending"])) != s["earned"]):
         raise RuntimeError("Accounting divergence")
     return event
