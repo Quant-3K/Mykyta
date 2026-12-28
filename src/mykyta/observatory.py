@@ -46,6 +46,9 @@ def report(world):
 
 
 class Handler(BaseHTTPRequestHandler):
+    # Expire speculative browser sockets before they block the SQLite owner.
+    timeout = 2
+
     def log_message(self, *args):
         pass
 

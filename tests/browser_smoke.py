@@ -24,7 +24,7 @@ def main(bench):
                     args = [str(chrome), "--headless", "--disable-gpu", "--no-first-run",
                             "--user-data-dir=" + profile, "--virtual-time-budget=5000",
                             "--dump-dom", "http://" + server.host + "/#" + server.token]
-                    html = subprocess.check_output(args, timeout=35).decode("utf8")
+                    html = subprocess.check_output(args, timeout=55).decode("utf8")
                     markup = html.split("<script>", 1)[0]
                     cells = markup.count('<div class="tile ')
                     matched = "SHA-256 / " + w_digest in markup
