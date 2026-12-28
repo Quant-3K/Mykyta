@@ -20,11 +20,11 @@ class Observer(Track):
             port = plant.active(self.m,s["plant"],t)
             self.ordinary_leak = before[port] <= 1
             self.last_role = port
-            if self.m.schema in (55,6) and balance-s["stock"] > reserved:
+            if self.m.schema in (55,6,65) and balance-s["stock"] > reserved:
                 raise ValueError("Exposure under-reserved")
             if ev["action"] and ev["action"].startswith("service/"):
                 stats["targeted"] += 1
-        if self.m.schema in (55,6) and cmd["op"]=="open" and t and s["phase"]=="ready":
+        if self.m.schema in (55,6,65) and cmd["op"]=="open" and t and s["phase"]=="ready":
             mem=s["inference"]
             if self.last_role not in mem["candidates"] or mem["role"] not in (None,self.last_role):
                 raise ValueError("Role mismatch")
@@ -69,7 +69,7 @@ def run(m,n):
                         tests=r.get("tests"),test_cost=r.get("cost"),released=r.get("released"),
                         exposed=r.get("exposed"),uncovered=r.get("uncovered"),overrides=r.get("changes"),
                         unknown=mem.get("unknown"),resolved=mem.get("resolved"),
-                        substitutions=s["guard"]["recoveries"],**(stats if m.schema in (55,6) else dict(targeted=stats["targeted"])))
+                        substitutions=s["guard"]["recoveries"],**(stats if m.schema in (55,6,65) else dict(targeted=stats["targeted"])))
 
 
 def panel(seed):

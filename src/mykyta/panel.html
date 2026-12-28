@@ -11,7 +11,7 @@
 <div class="row"><b>Самопідтримання · X / Y / Z</b><label><input id="seeRole" type="checkbox"> Показати роль у симуляторі</label></div>
 <div class="stats" id="parts"></div>
 <div class="row"><b id="hypothesis"></b><small id="exposure"></small></div>
-<p id="feedback"></p><small id="caution"></small><p id="causal" hidden></p>
+<p id="feedback"></p><small id="caution"></small><p id="causal" hidden></p><div id="branch" hidden></div>
 </section>
 <section hidden id="ports" style="margin-bottom:14px">
 <div class="row"><b>Функціональні межі · телеметрія</b><label><input type="checkbox" id="reveal"> Показати ролі симулятора</label></div>
@@ -104,6 +104,19 @@ function causal(s){
  parts.push('Перевірено прогнозів '+m.scored+' · помилок за порога 50% '+m.misses+' · без спостереження '+m.censored);
  box.textContent=parts.join('  |  ');
 }
+function exploration(s){
+ const x=s.exploration,r=x.recent,box=el('branch');
+ el('bench').textContent='QUANT-TRIKA / BENCH 6.5';
+ box.hidden=false;
+ const label=s.plant.rule==='fixed'?'Фіксована послідовність':'Вибір за результатом дії';
+ const items=[label,'Допущено пробних ремонтів '+x.admitted+' із '+x.proposed,
+   'Вибір відрізнявся від фіксованого плану '+x.distinct+' разів'];
+ if(r)items.push('Остання проба на кроці '+r.cut+' · план '+r.expected+' · допущено '+r.selected,
+   'Очікувана економія проти відкладення '+(r.benefit/1000).toFixed(3),
+   'Очікувана цінність зворотного зв’язку '+(r.information/1000).toFixed(3));
+ else items.push('Пробних ремонтів ще не було');
+ box.textContent=items.join('  |  ');
+}
 function render(){
  const s=data.state,h=data.history,full=el('truth').checked,end=s.phase==='terminal';
  if(s.memory)reflect(s.memory);
@@ -113,7 +126,7 @@ function render(){
  el('status').textContent=end?'Ресурс вичерпано':running?'Світ активний':'Пауза';
  el('play').textContent=running?'Пауза':'Запустити';
  el('meta').textContent='Світ '+data.seed+' · Досліджено '+Object.keys(s.visits).length+' / 25';
- if(s.plant){maintenance(s.plant);if(s.inference)uncertainty(s);if(s.self_model)causal(s);}
+ if(s.plant){maintenance(s.plant);if(s.inference)uncertainty(s);if(s.self_model)causal(s);if(s.exploration)exploration(s);}
  else if(s.guard){
   el("bench").textContent="QUANT-TRIKA / BENCH 4.6";
   const label={'unassessed':'ще не оцінено','three-openings':'резерв на три відкриття','renewal':'підтверджене відновлення','uncovered':'без гарантії'};

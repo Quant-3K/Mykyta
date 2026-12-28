@@ -18,11 +18,14 @@ from .uncertainty import Uncertainty
 from . import hypotheses
 from .selfmodel import Causal
 from . import causal
+from .contingent import Contingent
+from . import exploration
 
 PROFILES = {1: (Bench, driver.propose), 2: (World, explorer.propose),
             3: (Reflect, mind.propose), 4: (Boundary, individuate.propose),
             46: (Governed, individuate.propose), 5: (Maintenance, upkeep.propose),
-            55: (Uncertainty, hypotheses.propose), 6: (Causal, causal.propose)}
+            55: (Uncertainty, hypotheses.propose), 6: (Causal, causal.propose),
+            65: (Contingent, exploration.propose)}
 FORMAT = 45
 EVERY = 128
 
