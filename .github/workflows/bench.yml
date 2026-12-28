@@ -24,3 +24,5 @@ jobs:
           $script = ($html -split '<script>')[1] -split '</script>'
           Set-Content -Path "$env:RUNNER_TEMP/panel.js" -Value $script[0]
           node --check "$env:RUNNER_TEMP/panel.js"
+      - name: Chrome board smoke check
+        run: python -m tests.browser_smoke "C:\Program Files\Google\Chrome\Application\chrome.exe"

@@ -129,11 +129,12 @@ class WorldTests(unittest.TestCase):
 
     def test_diagnostics(self):
         for seed in (17, 23, 41):
-            for mode in ("memory", "masked"):
+            for mode in ("memory", "masked", "noCooldown", "noBonus", "hitsOnly"):
                 def driver(v):
                     if mode == "masked":
                         v["trials"] = {}
-                    return propose(v)
+                    return propose(v, cooldown=mode not in ("noCooldown", "hitsOnly"),
+                                   return_bonus=mode not in ("noBonus", "hitsOnly"))
                 with World(":memory:", WorldConfig(seed=seed)) as w:
                     for _ in range(100):
                         s = cycle(w, driver)
@@ -141,3 +142,15 @@ class WorldTests(unittest.TestCase):
                             break
                     print("WORLD", seed, mode, *(s[k] for k in ("cut", "stock", "collected", "repairs", "failed")))
                     self.assertEqual(w.verify(), w.snapshot()[2])
+
+    def test_observer_contrasts(self):
+        from src.mykyta.contrast import contrasts
+        with World(":memory:") as w:
+            cycle(w, lambda v: propose(v) | {"action": "north"})
+            cycle(w, lambda v: propose(v) | {"action": "service"})
+            original = w.snapshot()
+            move, repair = list(contrasts(w))
+            self.assertEqual(move["delta"]["drive"], -1)
+            self.assertEqual(repair["delta"]["drive"], 1)
+            self.assertEqual(repair["delta"]["stock"], -4)
+            self.assertEqual(w.snapshot(), original)

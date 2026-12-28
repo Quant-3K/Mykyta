@@ -4,9 +4,19 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 1 integration bench](docs/STAGE-1.md). Scripted deliveries, SQLite recovery and deterministic replay. No official genesis.
+**Status** — [Stage 2 world and Observatory](docs/STAGE-2.md). The exploratory policy is hand-designed. No official genesis.
 
-## Run the bench on Windows
+## Open the Stage 2 world
+
+Extract the ZIP. On Windows with Python 3.11+ and the Python launcher, double-click **STAGE2.bat**. The default browser opens a paused local Observatory on 127.0.0.1. Keep the console open. Click **Один крок** for one cut or **Запустити** for continuous operation. Pause before closing. Press Ctrl+C in the console to stop. A repeat launch resumes runs/world.sqlite. Use a fresh filename to start a different world.
+
+```powershell
+py -3 -m src.mykyta.observatory --db runs/second.sqlite --seed 23 --port 0
+```
+
+The original [Stage 1 integration bench](docs/STAGE-1.md) remains separate.
+
+## Run the Stage 1 bench on Windows
 
 Extract the project ZIP. With Python 3.11+ and the Windows Python launcher installed, double-click **TEST.bat** to run the tests or **START.bat** for six simulated cuts. Each subsequent start continues the same local history. No API key, package downloads or GPU required.
 

@@ -3,11 +3,11 @@ import json
 import sys
 
 
-def choose(v):
+def choose(v, *, cooldown=True, return_bonus=True):
     reading = v["reading"]
     trial = v["trials"].get(str(v["cell"]), {})
     known = trial.get("hits", 0) > 0
-    recent = v["cut"] - trial.get("at", -100) < 6
+    recent = cooldown and v["cut"] - trial.get("at", -100) < 6
     if reading and reading["low"] and v["stock"] >= 4:
         return "service"
     if reading and reading["present"]:
@@ -23,14 +23,14 @@ def choose(v):
         memory = v["trials"].get(key, {})
         visits = v["visits"].get(key, 0)
         age = v["cut"] - memory.get("at", -100)
-        bonus = 3 if memory.get("hits", 0) and age >= 8 else 0
-        return (5 if not visits else 0) + bonus - visits - (2 if age < 5 else 0)
+        bonus = 3 if return_bonus and memory.get("hits", 0) and age >= 8 else 0
+        return (5 if not visits else 0) + bonus - visits - (2 if cooldown and age < 5 else 0)
 
     return max(v["exits"].items(), key=score)[0]
 
 
-def propose(v):
-    action = choose(v)
+def propose(v, **controls):
+    action = choose(v, **controls)
     if v["stock"] < (2 if action == "collect" else 1):
         action = "wait"
     return {k: v[k] for k in ("run", "cut", "job")} | {"action": action}
