@@ -7,6 +7,12 @@
 <header><div><small id="bench">QUANT-TRIKA / BENCH 02</small><h1>Mykyta Observatory</h1></div><nav><select id="speed" aria-label="Інтервал"><option value="1000">1 с</option><option value="250">0,25 с</option><option value="2000">2 с</option></select><button id="step">Один крок</button><button id="play">Запустити</button></nav></header>
 <div class="row"><span id="status" role="status">Підключення…</span><small id="meta"></small></div>
 <div class="stats" id="stats"></div>
+<section id="upkeep" hidden style="margin-bottom:14px">
+<div class="row"><b>Самопідтримання · X / Y / Z</b><label><input id="seeRole" type="checkbox"> Показати роль у симуляторі</label></div>
+<div class="stats" id="parts"></div>
+<div class="row"><b id="hypothesis"></b><small id="exposure"></small></div>
+<p id="feedback"></p><small id="caution"></small>
+</section>
 <section hidden id="ports" style="margin-bottom:14px">
 <div class="row"><b>Функціональні межі · телеметрія</b><label><input type="checkbox" id="reveal"> Показати ролі симулятора</label></div>
 <div class="stats" id="netStats"></div>
@@ -58,6 +64,18 @@ function network(n,s){
  el('conclusion').textContent=n.built?'За доступними пробами потрібні канали — '+(need.join(', ')||'ще не визначено')+' · '+data.policy:'Вузол ще не зібрано';
 }
 el('reveal').onchange=()=>data&&render();
+function maintenance(p){
+ el('upkeep').hidden=false;
+ el('bench').textContent='QUANT-TRIKA / BENCH 05';
+ const m=p.experience,test=m.last_test;
+ el('parts').innerHTML=Object.entries(p.health).map(([k,v])=>'<div><small>Вузол '+k+'</small><strong>'+v+' / 48</strong><progress max="48" value="'+v+'"></progress></div>').join('')+
+  '<div><small>Втрачено за весь час</small><strong>'+p.loss+'</strong><small>'+(p.leak?'Витік триває':'Витоку немає')+'</small></div>';
+ el('hypothesis').textContent='Гіпотеза Микити · '+(m.role||'ще невідомо')+(el('seeRole').checked?'   /   Фактичний вузол · '+p.actual:'');
+ el('exposure').textContent='Спроб ремонту '+p.attempts+' · Змін гіпотези '+m.changes;
+ el('feedback').textContent=test?'Остання перевірка на кроці '+test.cut+' · '+test.target+' · '+(test.supported?'витік припинився':'відновлення не підтверджено'):'Ще немає спостережень про усунення витоку.';
+ el('caution').textContent=p.rule+(p.live?' · ремонт активний':' · імітація ремонту')+' · Через можливі витоки запас не гарантує відновлення.';
+}
+el('seeRole').onchange=()=>data&&render();
 function render(){
  const s=data.state,h=data.history,full=el('truth').checked,end=s.phase==='terminal';
  if(s.memory)reflect(s.memory);
@@ -67,7 +85,8 @@ function render(){
  el('status').textContent=end?'Ресурс вичерпано':running?'Світ активний':'Пауза';
  el('play').textContent=running?'Пауза':'Запустити';
  el('meta').textContent='Світ '+data.seed+' · Досліджено '+Object.keys(s.visits).length+' / 25';
- if(s.guard){
+ if(s.plant)maintenance(s.plant);
+ else if(s.guard){
   el("bench").textContent="QUANT-TRIKA / BENCH 4.6";
   const label={'unassessed':'ще не оцінено','three-openings':'резерв на три відкриття','renewal':'підтверджене відновлення','uncovered':'без гарантії'};
   el('meta').textContent+=' · 4.6 · Останнє рішення: '+label[s.guard.coverage]+' · Заміни: '+s.guard.recoveries+' · Розбіжності: '+s.guard.external;
@@ -81,7 +100,7 @@ function render(){
  el('health').innerHTML=[['Привід',s.drive,12],['Оптика',s.optics,14]].map(([k,v,m])=>'<div class="row">'+k+'<small>'+v+' / '+m+'</small></div><progress value="'+v+'" max="'+m+'"></progress>').join('');
  const peak=Math.max(1,...h.map(r=>r[1]));
  el('line').setAttribute('points',h.map((r,i)=>(400-i*399/Math.max(1,h.length-1))+','+(82-78*r[1]/peak)).join(' '));
- el('log').innerHTML=h.slice(0,6).map(r=>'<tr><td>#'+r[0]+'</td><td>'+names[r[3]]+'</td><td>⌖ '+r[2]+'</td><td>'+r[1]+'</td></tr>').join('');
+ el('log').innerHTML=h.slice(0,6).map(r=>'<tr><td>#'+r[0]+'</td><td>'+(r[4]?.startsWith('service/')?'Ремонт '+r[4].slice(-1):names[r[3]])+'</td><td>⌖ '+r[2]+'</td><td>'+r[1]+'</td></tr>').join('');
  el('chain').textContent='SHA-256 / '+data.digest;
 }
 async function update(step){

@@ -22,11 +22,16 @@ def main():
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--stock", type=int)
     parser.add_argument("--require-policy", action="store_true")
+    parser.add_argument("--rule", choices=("adaptive", "frozen", "direct", "blanket"))
+    parser.add_argument("--sham", action="store_true")
+    parser.add_argument("--stable-role", action="store_true")
     args = parser.parse_args()
+    if (args.rule or args.sham or args.stable_role) and (args.action != "new" or args.profile != 5):
+        parser.error("Stage 5 controls require new --profile 5")
     if args.require_policy and args.action != "audit":
         parser.error("--require-policy is for full audit")
-    if args.stock is not None and (args.action != "new" or args.profile != 46):
-        parser.error("Use --stock with new --profile 46")
+    if args.stock is not None and (args.action != "new" or args.profile not in (5, 46)):
+        parser.error("Use --stock with new --profile 5 or 46")
     start = time.monotonic()
     if args.action != "new" and not args.db.is_file() and args.action != "open":
         parser.error(f"Missing history: {args.db}. Start MYKYTA.bat first or specify an existing database.")
@@ -45,6 +50,8 @@ def main():
         if args.action == "open" and args.profile == 1:
             parser.error("Profile 1 is headless. Use new then run.")
         params = {} if args.stock is None else {"stock": args.stock}
+        if args.profile == 5:
+            params.update(rule=args.rule or "adaptive", live=not args.sham, rewire=not args.stable_role)
         if args.seed is not None:
             if args.profile == 1:
                 parser.error("No seed in profile 1")
@@ -66,11 +73,14 @@ def main():
             t.run(args.cuts, args.batch)
         seq,s,chain = t.snapshot()
         details = {}
-        if t.m.schema == 46:
+        if t.m.schema in (5, 46):
             details.update(guard=s["guard"], meter=s["meter"], revision=t.m.revision)
+        if t.m.schema == 5:
+            details.update(rule=t.m.rule, live=t.m.live, rewire=t.m.rewire,
+                           plant={k: v for k, v in s["plant"].items() if k not in ("order", "switches")})
         if args.require_policy:
-            if t.m.schema != 46:
-                parser.error("Policy comparison requires profile 46")
+            if t.m.schema not in (5, 46):
+                parser.error("Policy comparison requires profile 5 or 46")
             if s["guard"]["external"]:
                 parser.error("History contains divergent proposals")
         print(json.dumps(dict(**details, profile=t.m.schema, run=t.m.run, seq=seq, cut=s["cut"],

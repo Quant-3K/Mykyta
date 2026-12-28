@@ -4,9 +4,11 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 4.6 conformance and repair](docs/STAGE-4.6.md). One platform for four historical profiles and opt-in profile 46. Research bench only. No official genesis.
+**Status** — [Stage 5 · Endogenous Self-Maintenance](docs/STAGE-5.md). One platform with independent histories for profiles 1–5 and 46. Research bench only. No official genesis.
 
 ## Start here
+
+For **Stage 5**, extract the ZIP and double-click **STAGE5.bat** on Windows with Python 3.11+. Press “Запустити” and observe the inferred channel. Close the server before **AUDIT5.bat**. See [instructions and results](docs/STAGE-5.md) and the [frozen protocol](docs/STAGE-5-PROTOCOL.md). Earlier databases remain separate.
 
 For Stage 4.6 extract the ZIP and double-click **STAGE46.bat** on Windows with Python 3.11+. This opens runs/stage46.sqlite. Use **AUDIT46.bat** after closing the server to replay that history. The [contract and results](docs/STAGE-4.6.md) explain the limits of the displayed coverage.
 
@@ -69,6 +71,8 @@ py -3 -m src.mykyta --db runs/demo.sqlite --cuts 0
 Use a new database filename for an independent run. Keep the database private.
 
 ## Start here
+
+For **Stage 5**, extract the ZIP and double-click **STAGE5.bat** on Windows with Python 3.11+. Press “Запустити” and observe the inferred channel. Close the server before **AUDIT5.bat**. See [instructions and results](docs/STAGE-5.md) and the [frozen protocol](docs/STAGE-5-PROTOCOL.md). Earlier databases remain separate.
 
 - [Research objective](docs/MYKYTA-VISION.md) and [genesis criteria](docs/GENESIS.md)
 - [Architecture](docs/ARCHITECTURE.md) and [combined world](docs/WORLD.md)

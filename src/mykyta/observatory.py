@@ -42,6 +42,13 @@ def report(world):
         if s["phase"] == "opening":
             history.append([s["cut"], s["stock"], s["cell"], s["last"],
                             json.loads(event).get("action")])
+    if "plant" in state:
+        from .maintenance import active
+        plant = state["plant"]
+        plant["actual"] = active(world.m, plant, max(0, state["cut"]-1))
+        plant["rule"] = world.m.rule
+        plant["live"] = world.m.live
+        del plant["order"], plant["switches"]
     return dict(state=state, history=history, digest=chain, seed=world.m.seed,
                 mode=getattr(world.m, 'mode', 'stage2'),
                 policy=getattr(world.m, 'policy', None),

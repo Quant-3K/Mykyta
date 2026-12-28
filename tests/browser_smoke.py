@@ -8,6 +8,7 @@ from src.mykyta.observatory import serve
 from src.mykyta.world import World
 from src.mykyta.track import Track
 from src.mykyta.boundary import Config
+from src.mykyta.maintenance import Maintenance, Config as MaintenanceConfig
 from src.mykyta.reflect import Reflect
 from src.mykyta.boundary import Boundary
 from src.mykyta.individuate import propose as choose
@@ -18,8 +19,14 @@ from src.mykyta.observatory import cycle
 def main(bench):
     chrome = Path(sys.argv[1])
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        factory = Track.create(Path(profile) / "bench.sqlite", Config()) if bench is Track else bench(":memory:")
+        if bench in (Track, Maintenance):
+            m = MaintenanceConfig() if bench is Maintenance else Config()
+            factory = Track.create(Path(profile) / "bench.sqlite", m)
+        else:
+            factory = bench(":memory:")
         with factory as w, serve(w, 0) as server:
+            if bench is Maintenance:
+                w.run(100)
             if bench is Reflect:
                 for _ in range(4):
                     cycle(w, propose)
@@ -40,6 +47,9 @@ def main(bench):
                         raise RuntimeError("Reflection panel did not render")
                     if bench in (Boundary, Track) and ('BENCH 04' not in markup or markup.count('<tr class="port">') != 5):
                         raise RuntimeError("Boundary table did not render")
+                    if bench is Maintenance and ("BENCH 05" not in markup or 'id="upkeep" hidden' in markup
+                                                 or "Вузол X" not in markup or "Вузол Z" not in markup):
+                        raise RuntimeError("Maintenance panel did not render")
                     if cells != 25 or not matched:
                         raise RuntimeError(f"Board cells={cells}, digest={matched}, size={len(html)}")
                     print("Chrome rendered 25 cells and current journal digest")
@@ -61,3 +71,4 @@ if __name__ == "__main__":
     main(Reflect)
     main(Boundary)
     main(Track)
+    main(Maintenance)
