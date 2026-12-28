@@ -1,4 +1,5 @@
 """Stage 3 binding. Private execution still uses Stage 2 admission and effects."""
+import hashlib
 from dataclasses import asdict, dataclass
 
 from . import mind, world
@@ -28,11 +29,19 @@ class Packet:
     observation: dict
     memory: dict
     mode: str
-    stream: int
+    trial_bit: int
+
+
+def allocation(m, s):
+    trial = str(m.stream) + "/" + str(s["memory"]["completed"])
+    return hashlib.sha256(trial.encode()).digest()[0] % 2
 
 
 def project(m, s):
-    return Packet(asdict(world.view(m, s)), s["memory"], m.mode, m.stream)
+    v = asdict(world.view(m, s))
+    if m.mode == "masked":
+        v["trials"] = {}
+    return Packet(v, s["memory"], m.mode, allocation(m, s))
 
 
 def origin(m):
@@ -50,7 +59,7 @@ def transition(m, s, cmd):
     if op == "open" and s["phase"] == "ready":
         mind.learn(memory, asdict(world.view(m, s)))
     if op == "propose" and event["kind"] == "reserved":
-        event["prediction"] = mind.seal(v, memory, m.mode, m.stream, cmd["body"]["action"])
+        event["prediction"] = mind.seal(v, memory, m.mode, allocation(m, s), cmd["body"]["action"])
     return event
 
 

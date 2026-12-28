@@ -1,5 +1,4 @@
 """Public-only learner. No world imports or access to evaluator records."""
-import hashlib
 
 from .explorer import propose as baseline
 
@@ -56,9 +55,7 @@ def plan(v, memory, mode, stream):
         # One independent allocation per trial. A control waits once only.
         if memory["last"] and memory["last"]["reason"] == "followup":
             return base, "recovery"
-        trial = str(stream) + "/" + str(memory["completed"])
-        bit = hashlib.sha256(trial.encode()).digest()[0] % 2
-        return ("service" if bit else "wait"), "trial"
+        return ("service" if stream else "wait"), "trial"
     if not reading and not v["warning"] and v["stock"] >= 2 and repeat(v):
         key = "repeat/" + str(v["signal"])
         if counts(memory, key)[1] < 4 or memory["opportunity"] % 7 == 6:
@@ -75,7 +72,7 @@ def plan(v, memory, mode, stream):
 
 def propose(packet):
     v, memory = packet["observation"], packet["memory"]
-    action, _ = plan(v, memory, packet["mode"], packet["stream"])
+    action, _ = plan(v, memory, packet["mode"], packet["trial_bit"])
     return {k: v[k] for k in ("run", "cut", "job")} | {"action": action}
 
 

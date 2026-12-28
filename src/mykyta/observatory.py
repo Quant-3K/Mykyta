@@ -41,7 +41,8 @@ def report(world):
         if s["phase"] == "opening":
             history.append([s["cut"], s["stock"], s["cell"], s["last"],
                             json.loads(event).get("action")])
-    return dict(state=state, history=history, digest=chain, seed=world.m.seed)
+    return dict(state=state, history=history, digest=chain, seed=world.m.seed,
+                mode=getattr(world.m, 'mode', 'stage2'))
 
 
 class Handler(BaseHTTPRequestHandler):
