@@ -158,6 +158,15 @@ class Track:
     def save(self, seq, state, chain):
         self.db.execute("UPDATE head SET seq=?,state=?,chain=? WHERE id=1", (seq,encode(state),chain))
 
+    def command(self, state, driver_fn):
+        phase = state["phase"]
+        require(phase != "terminal", "Terminal")
+        if phase == "opening":
+            return {"op": "open"}
+        if phase == "ready":
+            return {"op": "propose", "body": driver_fn(asdict(self.engine.project(self.m, state)))}
+        return {"op": "apply", "claim": state["claim"]["id"] if state["claim"] else None}
+
     def run(self, cuts, batch=32):
         require(type(batch) is int and 1 <= batch <= 128 and type(cuts) is int and cuts >= 0,
                 "Invalid horizon or batch")
@@ -167,14 +176,7 @@ class Track:
                 start = state["cut"]
                 stop = start + min(cuts, batch)
                 while state["cut"] < stop and state["phase"] != "terminal":
-                    phase = state["phase"]
-                    if phase == "opening":
-                        command = {"op": "open"}
-                    elif phase == "ready":
-                        body = self.driver(asdict(self.engine.project(self.m, state)))
-                        command = {"op": "propose", "body": body}
-                    else:
-                        command = {"op": "apply", "claim": state["claim"]["id"] if state["claim"] else None}
+                    command = self.command(state, self.driver)
                     seq, chain, _ = self.append(seq, state, chain, command)
                 self.save(seq, state, chain)
                 cuts -= state["cut"] - start
@@ -184,14 +186,7 @@ class Track:
 
     def step(self, driver_fn):
         seq, state, _ = self.snapshot()
-        phase = state["phase"]
-        require(phase != "terminal", "Terminal")
-        if phase == "ready":
-            cmd = {"op": "propose", "body": driver_fn(asdict(self.engine.project(self.m, state)))}
-        elif phase == "opening":
-            cmd = {"op": "open"}
-        else:
-            cmd = {"op": "apply", "claim": state["claim"]["id"] if state["claim"] else None}
+        cmd = self.command(state, driver_fn)
         with self.writer():
             n, state, chain = self.snapshot()
             require(seq == n, "Stale proposal")

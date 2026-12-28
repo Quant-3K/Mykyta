@@ -6,6 +6,8 @@ import tempfile
 from threading import Thread
 from src.mykyta.observatory import serve
 from src.mykyta.world import World
+from src.mykyta.track import Track
+from src.mykyta.boundary import Config
 from src.mykyta.reflect import Reflect
 from src.mykyta.boundary import Boundary
 from src.mykyta.individuate import propose as choose
@@ -16,11 +18,12 @@ from src.mykyta.observatory import cycle
 def main(bench):
     chrome = Path(sys.argv[1])
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        with bench(":memory:") as w, serve(w, 0) as server:
+        factory = Track.create(Path(profile) / "bench.sqlite", Config()) if bench is Track else bench(":memory:")
+        with factory as w, serve(w, 0) as server:
             if bench is Reflect:
                 for _ in range(4):
                     cycle(w, propose)
-            if bench is Boundary:
+            if bench in (Boundary, Track):
                 for _ in range(35):
                     cycle(w, choose)
             failures = []
@@ -35,7 +38,7 @@ def main(bench):
                     matched = "SHA-256 / " + w_digest in markup
                     if bench is Reflect and ('BENCH 03' not in markup or '<strong>3</strong>' not in markup):
                         raise RuntimeError("Reflection panel did not render")
-                    if bench is Boundary and ('BENCH 04' not in markup or markup.count('<tr class="port">') != 5):
+                    if bench in (Boundary, Track) and ('BENCH 04' not in markup or markup.count('<tr class="port">') != 5):
                         raise RuntimeError("Boundary table did not render")
                     if cells != 25 or not matched:
                         raise RuntimeError(f"Board cells={cells}, digest={matched}, size={len(html)}")
@@ -57,3 +60,4 @@ if __name__ == "__main__":
     main(World)
     main(Reflect)
     main(Boundary)
+    main(Track)

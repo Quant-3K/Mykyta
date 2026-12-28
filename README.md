@@ -4,7 +4,22 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 4 functional boundaries](docs/STAGE-4.md). Bench research only. No official genesis.
+**Status** — [Stage 4.5 integration](docs/STAGE-4.5.md). One platform for four historical profiles. Research bench only. No official genesis.
+
+## Start here
+
+Extract the ZIP and double-click **MYKYTA.bat** on Windows with Python 3.11+ and the Python launcher. The default is the Stage 4 bench on a new compact history at runs/integrated.sqlite. Pause the Observatory and press Ctrl+C in the console before using command-line tools. Double-click **AUDIT.bat** to verify its entire history. **TEST.bat** runs offline tests. No external packages or GPU required.
+
+```powershell
+py -3 -m src.mykyta.platform new runs/long.sqlite --profile 4 --seed 201
+py -3 -m src.mykyta.platform run runs/long.sqlite --cuts 10000
+py -3 -m src.mykyta.platform audit runs/long.sqlite
+py -3 -m src.mykyta.platform open runs/long.sqlite
+```
+
+**Research rule** — Check individual mechanisms for correctness. Study the organism as a whole. Evaluate development from its life history.
+
+Previously created databases remain separate. [Import and recovery instructions](docs/STAGE-4.5.md) · [Stage 4 functional boundaries](docs/STAGE-4.md)
 
 ## Open Stage 4
 
