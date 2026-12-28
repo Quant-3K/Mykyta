@@ -4,7 +4,20 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — Stage 0 engineering handoff. Stage 1 integration bench planned. No runnable organism or official genesis yet.
+**Status** — [Stage 1 integration bench](docs/STAGE-1.md). Scripted deliveries, SQLite recovery and deterministic replay. No official genesis.
+
+## Run the bench on Windows
+
+Extract the project ZIP. With Python 3.11+ and the Windows Python launcher installed, double-click **TEST.bat** to run the tests or **START.bat** for six simulated cuts. Each subsequent start continues the same local history. No API key, package downloads or GPU required.
+
+From PowerShell inside the extracted project:
+
+```powershell
+py -3 -m src.mykyta --db runs/demo.sqlite --cuts 6
+py -3 -m src.mykyta --db runs/demo.sqlite --cuts 0
+```
+
+Use a new database filename for an independent run. Keep the database private.
 
 ## Start here
 
@@ -24,4 +37,4 @@ Target Windows 11 x64, CPU first, 16 GB RAM. Use Python 3.11 or newer. Run from 
 py -3 -m unittest discover -s tests -v
 ```
 
-These checks cover repository integrity only. No runtime dependencies or installation steps are required yet. Use bench identities until the genesis review.
+Tests cover repository integrity, accounting, public observations and transaction recovery. Use bench identities until the genesis review.

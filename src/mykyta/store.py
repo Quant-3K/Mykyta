@@ -12,7 +12,7 @@ class Bench:
         try:
             self.db.execute("PRAGMA synchronous=FULL")
             self.db.execute("BEGIN IMMEDIATE")
-            self.db.execute("CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL)")
+            self.db.execute("CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL, head TEXT NOT NULL)")
             self.db.execute("CREATE TABLE IF NOT EXISTS journal(seq INTEGER PRIMARY KEY, cmd TEXT, event TEXT, state TEXT, chain TEXT)")
             row = self.db.execute("SELECT body FROM config").fetchone()
             if not row:
@@ -20,7 +20,7 @@ class Bench:
                     raise ValueError("Missing run configuration")
                 self.m = manifest or Manifest()
                 body = asdict(self.m)
-                self.db.execute("INSERT INTO config VALUES(1,?)", (encode(body),))
+                self.db.execute("INSERT INTO config VALUES(1,?,?)", (encode(body), digest(body)))
                 self.db.execute("INSERT INTO journal VALUES(0,'{}','{}',?,?)",
                                 (encode(initial(self.m)), digest(body)))
             else:
@@ -67,6 +67,8 @@ class Bench:
             count += 1
         if not count:
             raise ValueError("Missing origin")
+        if self.db.execute("SELECT head FROM config").fetchone()[0] != chain:
+            raise ValueError("Journal head mismatch")
         return chain
 
     def _commit(self, version, command, before_commit=None):
@@ -79,6 +81,7 @@ class Bench:
             chain = digest([prev, seq + 1, command, event, state])
             self.db.execute("INSERT INTO journal VALUES(?,?,?,?,?)",
                             (seq + 1, encode(command), encode(event), encode(state), chain))
+            self.db.execute("UPDATE config SET head=? WHERE id=1", (chain,))
             if before_commit:
                 before_commit()
             self.db.commit()

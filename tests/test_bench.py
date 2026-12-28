@@ -148,3 +148,10 @@ b._commit(2, {'op': 'apply', 'claim': claim}, lambda: os._exit(42))
             self.assertIn("replay verified", out)
         with Bench(self.path) as b:
             self.assertEqual(b.snapshot()[1]["stock"], 11)
+
+    def test_truncated_tail(self):
+        with Bench(self.path) as b:
+            b.step(propose)
+            b.db.execute("DELETE FROM journal WHERE seq=1")
+        with self.assertRaisesRegex(ValueError, "head mismatch"):
+            Bench(self.path)
