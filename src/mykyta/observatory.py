@@ -32,10 +32,10 @@ def cycle(world, driver=isolated):
 
 def report(world):
     _, state, chain = world.snapshot()
-    rows = world.db.execute(
+    rows = () if hasattr(world, "history") else world.db.execute(
         "SELECT state,event FROM journal ORDER BY seq DESC LIMIT 180"
     )
-    history = []
+    history = world.history() if hasattr(world, 'history') else []
     for raw, event in rows:
         s = json.loads(raw)
         if s["phase"] == "opening":

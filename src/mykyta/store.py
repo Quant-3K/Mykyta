@@ -15,6 +15,8 @@ class Bench:
     def __init__(self, path, manifest=None):
         self.db = sqlite3.connect(path, isolation_level=None, timeout=10)
         try:
+            if self.db.execute("PRAGMA user_version").fetchone()[0] != 0:
+                raise ValueError("Use the integrated launcher for this file")
             self.db.execute("PRAGMA synchronous=FULL")
             self.db.execute("BEGIN IMMEDIATE")
             self.db.execute("CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL, head TEXT NOT NULL)")

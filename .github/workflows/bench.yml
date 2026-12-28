@@ -1,14 +1,14 @@
 name: Bench verification
 on:
   push:
-    branches: [main, 'stage-1/bench', 'stage-2/world', 'stage-3/reflection', 'stage-4/boundaries']
+    branches: [main, 'stage-1/bench', 'stage-2/world', 'stage-3/reflection', 'stage-4/boundaries', 'stage-4.5/integration']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
     runs-on: windows-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - run: python -m src.mykyta.platform_check
       - run: python -m src.mykyta.boundary_study
       - run: python -m src.mykyta.panel_study
       - name: Validate dashboard JavaScript
