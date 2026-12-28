@@ -7,6 +7,8 @@ from threading import Thread
 from src.mykyta.observatory import serve
 from src.mykyta.world import World
 from src.mykyta.reflect import Reflect
+from src.mykyta.boundary import Boundary
+from src.mykyta.individuate import propose as choose
 from src.mykyta.mind import propose
 from src.mykyta.observatory import cycle
 
@@ -18,6 +20,9 @@ def main(bench):
             if bench is Reflect:
                 for _ in range(4):
                     cycle(w, propose)
+            if bench is Boundary:
+                for _ in range(35):
+                    cycle(w, choose)
             failures = []
             def check():
                 try:
@@ -30,6 +35,8 @@ def main(bench):
                     matched = "SHA-256 / " + w_digest in markup
                     if bench is Reflect and ('BENCH 03' not in markup or '<strong>3</strong>' not in markup):
                         raise RuntimeError("Reflection panel did not render")
+                    if bench is Boundary and ('BENCH 04' not in markup or markup.count('<tr class="port">') != 5):
+                        raise RuntimeError("Boundary table did not render")
                     if cells != 25 or not matched:
                         raise RuntimeError(f"Board cells={cells}, digest={matched}, size={len(html)}")
                     print("Chrome rendered 25 cells and current journal digest")
@@ -49,3 +56,4 @@ def main(bench):
 if __name__ == "__main__":
     main(World)
     main(Reflect)
+    main(Boundary)

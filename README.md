@@ -4,7 +4,18 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 3 forecasts and intervention memory](docs/STAGE-3.md). Bench research only. No official genesis.
+**Status** — [Stage 4 functional boundaries](docs/STAGE-4.md). Bench research only. No official genesis.
+
+## Open Stage 4
+
+Extract the ZIP. With Python 3.11+ and the Windows Python launcher installed, double-click **STAGE4.bat**. Select **Запустити**. The default route changes at cut 90. Watch the channel table through cut 130. **Показати ролі симулятора** reveals observer information only. Pause before stopping the console with Ctrl+C. Reopen to resume runs/boundary.sqlite.
+
+[Study protocol](docs/STAGE-4-PROTOCOL.md) · [Stage 3 forecasts](docs/STAGE-3.md)
+
+```powershell
+py -3 -m src.mykyta.stage4 --db runs/new4.sqlite --seed 205 --port 0
+py -3 -m src.mykyta.boundary_study
+```
 
 ## Open the Stage 3 Observatory
 

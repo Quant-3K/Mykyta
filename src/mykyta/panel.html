@@ -7,6 +7,12 @@
 <header><div><small id="bench">QUANT-TRIKA / BENCH 02</small><h1>Mykyta Observatory</h1></div><nav><select id="speed" aria-label="Інтервал"><option value="1000">1 с</option><option value="250">0,25 с</option><option value="2000">2 с</option></select><button id="step">Один крок</button><button id="play">Запустити</button></nav></header>
 <div class="row"><span id="status" role="status">Підключення…</span><small id="meta"></small></div>
 <div class="stats" id="stats"></div>
+<section hidden id="ports" style="margin-bottom:14px">
+<div class="row"><b>Функціональні межі · телеметрія</b><label><input type="checkbox" id="reveal"> Показати ролі симулятора</label></div>
+<div class="stats" id="netStats"></div>
+<div style="overflow:auto"><table style="text-align:left;min-width:560px"><thead><tr><th>Канал</th><th>Керований</th><th>Необхідний</th><th>Проби</th><th>Перегляди</th><th>Сервіс</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p id="conclusion"></p><small>Дві узгоджені проби дають робочу оцінку. Суперечність повертає канал до невизначеного стану.</small>
+</section>
 <section id="mind" hidden>
 <div class="row"><b>Прогнози та досвід</b><small id="mode"></small></div>
 <div class="stats" id="mindStats"></div>
@@ -21,7 +27,7 @@
 <script>
 const el=id=>document.getElementById(id), token=location.hash.slice(1);
 let running=false,busy=false,timer,data;
-const names={origin:'Старт',moved:'Переміщення',sampled:'Діагностика',serviced:'Ремонт',empty:'Джерело порожнє',loaded:'Ресурс зібрано',stalled:'Привід зупинено',idle:'Без дії',waited:'Очікування'};
+const names={assemble:'Складання вузла',maintain:'Сервіс вузла',probe:'Проба каналу',origin:'Старт',moved:'Переміщення',sampled:'Діагностика',serviced:'Ремонт',empty:'Джерело порожнє',loaded:'Ресурс зібрано',stalled:'Привід зупинено',idle:'Без дії',waited:'Очікування'};
 function reflect(m){
  el('bench').textContent='QUANT-TRIKA / BENCH 03';
  el('mind').hidden=false;
@@ -36,15 +42,32 @@ function reflect(m){
  const event=m.last;
  el('recent').textContent=event?'Остання перевірка №'+event.cut+' · '+Object.entries(event.outcomes).map(([key,value])=>labels[key]+' '+Math.round(100*event.targets[key][1])+'% → '+(value?'так':'ні')).join(' · '):'Ще немає перевірених прогнозів';
 }
+function network(n,s){
+ el('ports').hidden=false;
+ el('bench').textContent='QUANT-TRIKA / BENCH 04';
+ const v=(row,k)=>row[k+'_n']<2?null:row[k];
+ const label=x=>x===null?'<span style="color:#ffcf84">Невідомо</span>':x?'<span style="color:#90e8c4">Так</span>':'Ні';
+ const active=Number(data.switch&&s.cut>=90),keys=Object.keys(n.beliefs).sort();
+ const roles=['Реле','Реле','Такт','Постачальник','Постачальник'];
+ roles[active]='Активне реле';
+ el('netStats').innerHTML=[['Передано',n.packets+' / '+Math.ceil(s.cut/2)],['Проби',n.probes],['Обслуговування',n.upkeep],['Дохід',n.paid]].map(([k,x])=>'<div><small>'+k+'</small><strong>'+x+'</strong></div>').join('');
+ el('matrix').innerHTML=keys.map(k=>{
+ const r=n.beliefs[k],role=el('reveal').checked&&n.built?' · '+roles[n.roles.indexOf(k)]:'';
+ return '<tr class="port"><td>'+k+role+'</td><td>'+label(v(r,'command'))+'</td><td>'+label(v(r,'needed'))+'</td><td>'+r.tested+'</td><td>'+r.revisions+'</td><td>'+r.upkeep+'</td></tr>'}).join('');
+ const need=keys.filter(k=>v(n.beliefs[k],'needed'));
+ el('conclusion').textContent=n.built?'За доступними пробами потрібні канали — '+(need.join(', ')||'ще не визначено')+' · '+data.policy:'Вузол ще не зібрано';
+}
+el('reveal').onchange=()=>data&&render();
 function render(){
  const s=data.state,h=data.history,full=el('truth').checked,end=s.phase==='terminal';
  if(s.memory)reflect(s.memory);
+ if(s.network)network(s.network,s);
  if(end)running=false;
  el('play').disabled=end;el('step').disabled=end||running||busy;
  el('status').textContent=end?'Ресурс вичерпано':running?'Світ активний':'Пауза';
  el('play').textContent=running?'Пауза':'Запустити';
  el('meta').textContent='Світ '+data.seed+' · Досліджено '+Object.keys(s.visits).length+' / 25';
- el('stats').innerHTML=[['Крок',s.cut],['Запас',s.stock],['У дорозі',s.pending.length*12],['Ремонти',s.repairs]].map(([k,v])=>'<section><small>'+k+'</small><strong>'+v+'</strong></section>').join('');
+ el('stats').innerHTML=[['Крок',s.cut],['Запас',s.stock],['У дорозі',s.pending.length*12+(s.network?.pending||0)],['Ремонти',s.repairs]].map(([k,v])=>'<section><small>'+k+'</small><strong>'+v+'</strong></section>').join('');
  el('map').innerHTML=s.deposits.map((n,i)=>{
  const t=s.trials[i],here=s.cell===i,rich=full?n:t?.hits,mark=full?(n?'◆ '+n:'·'):t?(t.hits?'✓ '+t.hits:'×'):s.visits[i]?'·':'?';
  return '<div class="tile '+(rich?'rich ':'')+(here?'here ':'')+(!full&&!s.visits[i]?'fog':'')+'"><small>'+i+'</small>'+(here?'◉ ':'')+mark+'</div>'}).join('');

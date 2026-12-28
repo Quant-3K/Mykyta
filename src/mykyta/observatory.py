@@ -42,7 +42,9 @@ def report(world):
             history.append([s["cut"], s["stock"], s["cell"], s["last"],
                             json.loads(event).get("action")])
     return dict(state=state, history=history, digest=chain, seed=world.m.seed,
-                mode=getattr(world.m, 'mode', 'stage2'))
+                mode=getattr(world.m, 'mode', 'stage2'),
+                policy=getattr(world.m, 'policy', None),
+                switch=getattr(world.m, 'switch', False))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -90,13 +92,17 @@ def serve(world, port):
     return http
 
 
-def main(reflective=False):
+def main(reflective=False, boundary=False):
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", type=Path, default=Path("runs/reflect.sqlite" if reflective else "runs/world.sqlite"))
     if reflective:
         parser.add_argument("--capacity", type=int, choices=(1, 2))
         parser.add_argument("--mode", choices=("active", "shadow", "original", "masked"))
         parser.add_argument("--stream", type=int)
+    if boundary:
+        parser.set_defaults(db=Path("runs/boundary.sqlite"))
+        parser.add_argument("--stable", action="store_true")
+        parser.add_argument("--policy", choices=("adaptive", "frozen", "none", "blanket", "absent"))
     parser.add_argument("--seed", type=int)
     parser.add_argument("--cuts", type=int)
     parser.add_argument("--port", type=int, default=8080)
@@ -111,6 +117,13 @@ def main(reflective=False):
         bench = Reflect
         kwargs = {key: vars(args)[key] for key in ("seed", "capacity", "stream", "mode")
                   if vars(args)[key] is not None}
+        if boundary:
+            from .boundary import Config, Boundary
+            bench = Boundary
+            if args.policy:
+                kwargs["policy"] = args.policy
+            if args.stable:
+                kwargs["switch"] = False
         config = Config(**kwargs) if kwargs else None
     with bench(args.db, config) as w:
         if args.cuts is not None:
