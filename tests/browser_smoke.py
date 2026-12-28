@@ -19,8 +19,11 @@ def main():
                             "--user-data-dir=" + profile, "--virtual-time-budget=5000",
                             "--dump-dom", "http://" + server.host + "/#" + server.token]
                     html = subprocess.check_output(args, timeout=35).decode("utf8")
-                    if html.count('class="tile ') != 25 or "SHA-256 / " + w_digest not in html:
-                        raise RuntimeError("Initial board failed to render")
+                    markup = html.split("<script>", 1)[0]
+                    cells = markup.count('<div class="tile ')
+                    matched = "SHA-256 / " + w_digest in markup
+                    if cells != 25 or not matched:
+                        raise RuntimeError(f"Board cells={cells}, digest={matched}, size={len(html)}")
                     print("Chrome rendered 25 cells and current journal digest")
                 except BaseException as exc:
                     failures.append(exc)

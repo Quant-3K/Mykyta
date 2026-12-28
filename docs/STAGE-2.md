@@ -28,3 +28,15 @@ The store uses Stage 1 transaction boundaries, with a separate typed world confi
 The diagnostic test runs 100 cuts or until depletion for seeds 17, 23 and 41. The masked driver loses collection records but retains visit counts and identical opportunity rules. Additional exploratory controls disable short-term suppression, route bonus or both while retaining the ability to collect at a previously successful location. These controls were added after viewing the first results. Same initial layouts do not guarantee identical later states. Treat the comparisons as engineering diagnostics only.
 
 First Windows run, stock after 100 cuts, full versus masked: 113 vs 190, 123 vs 166, 124 vs 204 in seed order. Keep these observations with the tested policy. Do not interpret them as evidence against memory in general.
+
+### Exploratory follow-up
+
+Closing stock after 100 cuts, all other default parameters unchanged.
+
+| Seed | Full | Collection records masked | Cooldown off | Return bonus off | Past hits only |
+|---|---:|---:|---:|---:|---:|
+| 17 | 113 | 190 | 43 | 57 | 46 |
+| 23 | 123 | 166 | 37 | 79 | 37 |
+| 41 | 124 | 204 | 84 | 91 | 51 |
+
+Both omissions degraded the full policy. Masking all collection records improved it on these layouts. One plausible explanation is that suppressing recent collections discourages a second harvest at a source that still has a unit. The controls above do not isolate this mechanism. Test it prospectively on fresh layouts with differing source capacities. Visit memory remains in all arms. Closing stock excludes pending receipts.
