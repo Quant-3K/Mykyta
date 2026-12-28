@@ -1,4 +1,4 @@
 @echo off
-cd /d "%~dp0"
-py -3 -m unittest discover -s tests -v
-pause
+setlocal
+set "MYKYTA_PAUSE=1"
+"%~dp0tools\windows.cmd" -m unittest discover -s tests -v

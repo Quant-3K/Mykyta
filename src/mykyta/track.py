@@ -58,7 +58,9 @@ class Track:
             self.db.execute("BEGIN")
             require(self.db.execute("PRAGMA user_version").fetchone()[0] == FORMAT,
                     "Use import for a legacy database")
-            raw, self.root = self.db.execute("SELECT body,root FROM manifest").fetchone()
+            manifests = self.db.execute("SELECT body,root FROM manifest").fetchmany(2)
+            require(len(manifests) == 1, "Expected exactly one manifest")
+            raw, self.root = manifests[0]
             self.engine, self.driver, self.m = unpack(raw)
             require(self.root == digest(asdict(self.m)), "Manifest mismatch")
             self.verify(full=audit)
@@ -102,18 +104,30 @@ class Track:
         self.close()
 
     def snapshot(self):
-        seq, raw, chain = self.db.execute("SELECT seq,state,chain FROM head WHERE id=1").fetchone()
+        row = self.db.execute("SELECT seq,state,chain FROM head WHERE id=1").fetchone()
+        require(row is not None, "Missing committed head")
+        seq, raw, chain = row
         return seq, json.loads(raw), chain
 
     def verify(self, full=True):
         end, final, expected = self.snapshot()
-        seq, raw, chain, seal = self.db.execute(
+        if full:
+            require(self.db.execute("PRAGMA quick_check").fetchall() == [("ok",)], "SQLite check failed")
+            require(self.db.execute("SELECT COUNT(*) FROM manifest").fetchone()[0] == 1,
+                    "Expected exactly one manifest")
+            require(self.db.execute("SELECT COUNT(*) FROM events").fetchone()[0] == end,
+                    "Unexpected event count")
+            require(self.db.execute("SELECT COUNT(*) FROM points").fetchone()[0]
+                    == 1 + final["cut"] // EVERY, "Unexpected checkpoint count")
+        point = self.db.execute(
             "SELECT * FROM points ORDER BY seq " + ("ASC" if full else "DESC") + " LIMIT 1"
         ).fetchone()
+        require(point is not None, "Missing checkpoint")
+        seq, raw, chain, seal = point
         require(seal == digest([seq, raw, chain]), "Checkpoint damaged")
         state = json.loads(raw)
         if not seq:
-            require(chain == self.root and state == self.engine.origin(self.m), "Invalid origin")
+            require(chain == self.root and raw == encode(self.engine.origin(self.m)), "Invalid origin")
         else:
             require(not full and self.db.execute("SELECT chain FROM events WHERE seq=?", (seq,)).fetchone() == (chain,),
                     "Checkpoint mismatch")
@@ -212,7 +226,9 @@ def convert(source, target):
     old = existing(source)
     try:
         old.execute("BEGIN")
-        raw, head = old.execute("SELECT body,head FROM config WHERE id=1").fetchone()
+        row = old.execute("SELECT body,head FROM config WHERE id=1").fetchone()
+        require(row is not None, "Missing legacy configuration")
+        raw, head = row
         _, _, m = unpack(raw)
         track = Track.create(target, m)
         try:

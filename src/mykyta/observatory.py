@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import webbrowser
+import os
 
 from .world import World, WorldConfig
 
@@ -92,6 +93,21 @@ def serve(world, port):
     return http
 
 
+def launch(world, port):
+    with serve(world, port) as http:
+        url = f"http://{http.host}/#{http.token}"
+        print("Mykyta Observatory", url, flush=True)
+        if not os.environ.get("MYKYTA_NO_BROWSER"):
+            try:
+                webbrowser.open(url)
+            except (OSError, webbrowser.Error):
+                print("Open the URL above manually.")
+        try:
+            http.serve_forever()
+        except KeyboardInterrupt:
+            print("Stopped at persisted boundary.")
+
+
 def main(reflective=False, boundary=False):
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", type=Path, default=Path("runs/reflect.sqlite" if reflective else "runs/world.sqlite"))
@@ -133,14 +149,7 @@ def main(reflective=False, boundary=False):
             w.verify()
             print(json.dumps(report(w)))
             return
-        with serve(w, args.port) as http:
-            url = f"http://{http.host}/#{http.token}"
-            print("Mykyta Observatory", url, flush=True)
-            webbrowser.open(url)
-            try:
-                http.serve_forever()
-            except KeyboardInterrupt:
-                print("Stopped at persisted boundary.")
+        launch(w, args.port)
 
 
 if __name__ == "__main__":

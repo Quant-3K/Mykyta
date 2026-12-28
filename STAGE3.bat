@@ -1,4 +1,4 @@
 @echo off
-cd /d "%~dp0"
-py -3 -m src.mykyta.stage3 --port 0
-if errorlevel 1 pause
+setlocal
+set "MYKYTA_PAUSE=0"
+"%~dp0tools\windows.cmd" -m src.mykyta.stage3 --port 0

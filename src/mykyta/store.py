@@ -19,11 +19,15 @@ class Bench:
                 raise ValueError("Use the integrated launcher for this file")
             self.db.execute("PRAGMA synchronous=FULL")
             self.db.execute("BEGIN IMMEDIATE")
+            tables = {r[0] for r in self.db.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+            if tables and tables != {"config", "journal"}:
+                raise ValueError("Not a legacy Mykyta database")
             self.db.execute("CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL, head TEXT NOT NULL)")
             self.db.execute("CREATE TABLE IF NOT EXISTS journal(seq INTEGER PRIMARY KEY, cmd TEXT, event TEXT, state TEXT, chain TEXT)")
             row = self.db.execute("SELECT body FROM config").fetchone()
             if not row:
-                if self.db.execute("SELECT COUNT(*) FROM journal").fetchone()[0]:
+                if tables:
                     raise ValueError("Missing run configuration")
                 self.m = manifest or self.config_type()
                 if type(self.m) is not self.config_type:
