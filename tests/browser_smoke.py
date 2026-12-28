@@ -7,8 +7,9 @@ from threading import Thread
 from src.mykyta.observatory import serve
 from src.mykyta.world import World
 from src.mykyta.track import Track
+from src.mykyta.uncertainty import Uncertainty
 from src.mykyta.boundary import Config
-from src.mykyta.maintenance import Maintenance, Config as MaintenanceConfig
+from src.mykyta.maintenance import Maintenance
 from src.mykyta.reflect import Reflect
 from src.mykyta.boundary import Boundary
 from src.mykyta.individuate import propose as choose
@@ -19,13 +20,13 @@ from src.mykyta.observatory import cycle
 def main(bench):
     chrome = Path(sys.argv[1])
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        if bench in (Track, Maintenance):
-            m = MaintenanceConfig() if bench is Maintenance else Config()
+        if bench in (Track, Maintenance, Uncertainty):
+            m = bench.config_type() if bench is not Track else Config()
             factory = Track.create(Path(profile) / "bench.sqlite", m)
         else:
             factory = bench(":memory:")
         with factory as w, serve(w, 0) as server:
-            if bench is Maintenance:
+            if bench in (Maintenance, Uncertainty):
                 w.run(100)
             if bench is Reflect:
                 for _ in range(4):
@@ -50,6 +51,8 @@ def main(bench):
                     if bench is Maintenance and ("BENCH 05" not in markup or 'id="upkeep" hidden' in markup
                                                  or "Вузол X" not in markup or "Вузол Z" not in markup):
                         raise RuntimeError("Maintenance panel did not render")
+                    if bench is Uncertainty and ('BENCH 5.5' not in markup or 'Перевірок' not in markup):
+                        raise RuntimeError("Uncertainty panel did not render")
                     if cells != 25 or not matched:
                         raise RuntimeError(f"Board cells={cells}, digest={matched}, size={len(html)}")
                     print("Chrome rendered 25 cells and current journal digest")
@@ -72,3 +75,4 @@ if __name__ == "__main__":
     main(Boundary)
     main(Track)
     main(Maintenance)
+    main(Uncertainty)

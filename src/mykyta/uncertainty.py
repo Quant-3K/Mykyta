@@ -86,10 +86,21 @@ def preview(v, guard, built, health, action, fee):
     if home is None:
         alternative = price + threshold
     else:
-        # After one paid choice allow full wear, repair, travel and nine waits.
-        dist = max(base.distance(cell,home) for cell in
-                   (v["cell"],v["exits"].get(inner,v["cell"])))
-        alternative = price + 3 + 4*dist + (7 if dist else 0) + 27 + 2
+        # Roll the known recovery reference one step forward. A non-collection
+        # cannot empty a known deposit. No credit for a new discovery or income.
+        step = d["selected"]
+        cell, drive = v["cell"], g["drive"]
+        if step in world.DELTAS and drive:
+            cell, drive = v["exits"][step], drive-1
+        if step == "service":
+            drive = 12
+        stamp = opening if step=="collect" and cell==home else g["harvest"]
+        delay = max(0, 9 - (opening + 1 - stamp))
+        dist = base.distance(cell,home)
+        repair = int(drive < dist)
+        travel = dist + repair
+        next_floor = 11 + 2*dist + 5*repair if dist else 2 + delay
+        alternative = price + 1 + next_floor + envelope(health,1+max(travel,delay))
     replace = (selected != rescue and cash < alternative and
                (kind != "uncovered" or price > cash))
     if replace:
