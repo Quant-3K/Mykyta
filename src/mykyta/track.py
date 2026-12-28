@@ -14,10 +14,13 @@ from .boundary import Boundary
 from .conformance import Governed
 from .maintenance import Maintenance
 from . import upkeep
+from .uncertainty import Uncertainty
+from . import hypotheses
 
 PROFILES = {1: (Bench, driver.propose), 2: (World, explorer.propose),
             3: (Reflect, mind.propose), 4: (Boundary, individuate.propose),
-            46: (Governed, individuate.propose), 5: (Maintenance, upkeep.propose)}
+            46: (Governed, individuate.propose), 5: (Maintenance, upkeep.propose),
+            55: (Uncertainty, hypotheses.propose)}
 FORMAT = 45
 EVERY = 128
 

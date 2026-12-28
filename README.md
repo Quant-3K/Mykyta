@@ -4,9 +4,11 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 5 · Endogenous Self-Maintenance](docs/STAGE-5.md). One platform with independent histories for profiles 1–5 and 46. Research bench only. No official genesis.
+**Status** — [Stage 5.5 · Viability, Uncertainty & Causal Repair](docs/STAGE-5.5.md). One platform with independent histories for profiles 1–5, 46 and 55. Research bench only. No official genesis.
 
 ## Start here
+
+For **Stage 5.5**, extract to a writable directory and open **STAGE55.bat** with Python 3.11+ on Windows. Press “Запустити”. The board separates possible roles, current diagnostic evidence and the last repair attribution. Close the server before running **AUDIT55.bat**. See the [contract, negative results and offline controls](docs/STAGE-5.5.md). No historical database is upgraded.
 
 For **Stage 5**, extract the ZIP and double-click **STAGE5.bat** on Windows with Python 3.11+. Press “Запустити” and observe the inferred channel. Close the server before **AUDIT5.bat**. See [instructions and results](docs/STAGE-5.md) and the [frozen protocol](docs/STAGE-5-PROTOCOL.md). Earlier databases remain separate.
 
@@ -71,6 +73,8 @@ py -3 -m src.mykyta --db runs/demo.sqlite --cuts 0
 Use a new database filename for an independent run. Keep the database private.
 
 ## Start here
+
+For **Stage 5.5**, extract to a writable directory and open **STAGE55.bat** with Python 3.11+ on Windows. Press “Запустити”. The board separates possible roles, current diagnostic evidence and the last repair attribution. Close the server before running **AUDIT55.bat**. See the [contract, negative results and offline controls](docs/STAGE-5.5.md). No historical database is upgraded.
 
 For **Stage 5**, extract the ZIP and double-click **STAGE5.bat** on Windows with Python 3.11+. Press “Запустити” and observe the inferred channel. Close the server before **AUDIT5.bat**. See [instructions and results](docs/STAGE-5.md) and the [frozen protocol](docs/STAGE-5-PROTOCOL.md). Earlier databases remain separate.
 

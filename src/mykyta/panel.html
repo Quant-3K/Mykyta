@@ -76,6 +76,18 @@ function maintenance(p){
  el('caution').textContent=p.rule+(p.live?' · ремонт активний':' · імітація ремонту')+' · Через можливі витоки запас не гарантує відновлення.';
 }
 el('seeRole').onchange=()=>data&&render();
+function uncertainty(s){
+ const m=s.inference,r=s.risk,last=m.last_repair;
+ el('bench').textContent='QUANT-TRIKA / BENCH 5.5';
+ const role=m.role?'Вузол '+m.role:'Недостатньо даних · '+m.candidates.join(' або ');
+ const truth=el('seeRole').checked?' · Останній активний вузол у світі '+s.plant.actual:'';
+ el('hypothesis').textContent=(m.at===null?'Ще немає даних':'Оцінка за крок '+m.at+' · '+role)+truth;
+ el('exposure').textContent='Перевірок '+r.tests+' · Вартість '+r.cost+' · Втручань захисту '+s.guard.recoveries;
+ const status={unresolved:'причина невідома',necessary:'втручання запобігло витоку цього кроку',not_necessary:'цього кроку витоку не було б і без цільового ремонту',no_recovery:'витік залишився'};
+ el('feedback').textContent=last?'Ремонт '+last.target+' на кроці '+last.cut+' · '+status[last.status]:'Цільовий ремонт ще не оцінено';
+ const labels={uncovered:'відновлення не гарантоване',three:'запас на три відкриття',settlement:'очікування виплати',return:'шлях до наступного збору'};
+ el('caution').textContent=(s.plant.rule==='active'?'Активна перевірка':'Пасивне спостереження')+(s.plant.live?'':' · імітація ремонту')+' · '+(r.last?labels[r.last.scope]+' · Потрібно '+r.last.required:'резерв ще не оцінено')+' · Рішень без покриття '+r.uncovered;
+}
 function render(){
  const s=data.state,h=data.history,full=el('truth').checked,end=s.phase==='terminal';
  if(s.memory)reflect(s.memory);
@@ -85,7 +97,7 @@ function render(){
  el('status').textContent=end?'Ресурс вичерпано':running?'Світ активний':'Пауза';
  el('play').textContent=running?'Пауза':'Запустити';
  el('meta').textContent='Світ '+data.seed+' · Досліджено '+Object.keys(s.visits).length+' / 25';
- if(s.plant)maintenance(s.plant);
+ if(s.plant){maintenance(s.plant);if(s.inference)uncertainty(s);}
  else if(s.guard){
   el("bench").textContent="QUANT-TRIKA / BENCH 4.6";
   const label={'unassessed':'ще не оцінено','three-openings':'резерв на три відкриття','renewal':'підтверджене відновлення','uncovered':'без гарантії'};
@@ -100,7 +112,7 @@ function render(){
  el('health').innerHTML=[['Привід',s.drive,12],['Оптика',s.optics,14]].map(([k,v,m])=>'<div class="row">'+k+'<small>'+v+' / '+m+'</small></div><progress value="'+v+'" max="'+m+'"></progress>').join('');
  const peak=Math.max(1,...h.map(r=>r[1]));
  el('line').setAttribute('points',h.map((r,i)=>(400-i*399/Math.max(1,h.length-1))+','+(82-78*r[1]/peak)).join(' '));
- el('log').innerHTML=h.slice(0,6).map(r=>'<tr><td>#'+r[0]+'</td><td>'+(r[4]?.startsWith('service/')?'Ремонт '+r[4].slice(-1):names[r[3]])+'</td><td>⌖ '+r[2]+'</td><td>'+r[1]+'</td></tr>').join('');
+ el('log').innerHTML=h.slice(0,6).map(r=>'<tr><td>#'+r[0]+'</td><td>'+(r[4]?.startsWith('service/')?'Ремонт '+r[4].slice(-1):r[4]?.startsWith('inspect/')?'Перевірка '+r[4].slice(-1):names[r[3]])+'</td><td>⌖ '+r[2]+'</td><td>'+r[1]+'</td></tr>').join('');
  el('chain').textContent='SHA-256 / '+data.digest;
 }
 async function update(step){
