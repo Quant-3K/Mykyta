@@ -4,7 +4,67 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — Stage 0 engineering handoff. Stage 1 integration bench planned. No runnable organism or official genesis yet.
+**Status** — [Stage 4.5 integration](docs/STAGE-4.5.md). One platform for four historical profiles. Research bench only. No official genesis.
+
+## Start here
+
+Extract the ZIP and double-click **MYKYTA.bat** on Windows with Python 3.11+ and the Python launcher. The default is the Stage 4 bench on a new compact history at runs/integrated.sqlite. Pause the Observatory and press Ctrl+C in the console before using command-line tools. Double-click **AUDIT.bat** to verify its entire history. **TEST.bat** runs offline tests. No external packages or GPU required.
+
+```powershell
+py -3 -m src.mykyta.platform new runs/long.sqlite --profile 4 --seed 201
+py -3 -m src.mykyta.platform run runs/long.sqlite --cuts 10000
+py -3 -m src.mykyta.platform audit runs/long.sqlite
+py -3 -m src.mykyta.platform open runs/long.sqlite
+```
+
+**Research rule** — Check individual mechanisms for correctness. Study the organism as a whole. Evaluate development from its life history.
+
+Previously created databases remain separate. [Import and recovery instructions](docs/STAGE-4.5.md) · [Stage 4 functional boundaries](docs/STAGE-4.md)
+
+## Open Stage 4
+
+Extract the ZIP. With Python 3.11+ and the Windows Python launcher installed, double-click **STAGE4.bat**. Select **Запустити**. The default route changes at cut 90. Watch the channel table through cut 130. **Показати ролі симулятора** reveals observer information only. Pause before stopping the console with Ctrl+C. Reopen to resume runs/boundary.sqlite.
+
+[Study protocol](docs/STAGE-4-PROTOCOL.md) · [Stage 3 forecasts](docs/STAGE-3.md)
+
+```powershell
+py -3 -m src.mykyta.stage4 --db runs/new4.sqlite --seed 205 --port 0
+py -3 -m src.mykyta.boundary_study
+```
+
+## Open the Stage 3 Observatory
+
+Extract the ZIP and double-click **STAGE3.bat** with Python 3.11+ and the Windows Python launcher installed. Use **Один крок** or **Запустити**. To stop, pause and press Ctrl+C in the console. The new bench uses runs/reflect.sqlite. Reopening continues the same history. A fresh database is needed for different parameters.
+
+[Protocol fixed before the first evaluation](docs/STAGE-3-PROTOCOL.md) · [Earlier Stage 2 world](docs/STAGE-2.md)
+
+```powershell
+py -3 -m src.mykyta.stage3 --db runs/worldA.sqlite --capacity 1 --seed 41 --port 0
+py -3 -m src.mykyta.panel_study
+```
+
+## Open the Stage 2 world
+
+Extract the ZIP. On Windows with Python 3.11+ and the Python launcher, double-click **STAGE2.bat**. The default browser opens a paused local Observatory on 127.0.0.1. Keep the console open. Click **Один крок** for one cut or **Запустити** for continuous operation. Pause before closing. Press Ctrl+C in the console to stop. A repeat launch resumes runs/world.sqlite. Use a fresh filename to start a different world.
+
+```powershell
+py -3 -m src.mykyta.observatory --db runs/second.sqlite --seed 23 --port 0
+```
+
+The original [Stage 1 integration bench](docs/STAGE-1.md) remains separate.
+
+## Run the Stage 1 bench on Windows
+
+Extract the project ZIP. With Python 3.11+ and the Windows Python launcher installed, double-click **TEST.bat** to run the tests or **START.bat** for six simulated cuts. Each subsequent start continues the same local history. No API key, package downloads or GPU required.
+
+From PowerShell inside the extracted project:
+
+```powershell
+py -3 -m src.mykyta --db runs/demo.sqlite --cuts 6
+py -3 -m src.mykyta --db runs/demo.sqlite --cuts 0
+```
+
+Use a new database filename for an independent run. Keep the database private.
 
 ## Start here
 
@@ -24,4 +84,4 @@ Target Windows 11 x64, CPU first, 16 GB RAM. Use Python 3.11 or newer. Run from 
 py -3 -m unittest discover -s tests -v
 ```
 
-These checks cover repository integrity only. No runtime dependencies or installation steps are required yet. Use bench identities until the genesis review.
+Tests cover repository integrity, accounting, public observations and transaction recovery. Use bench identities until the genesis review.

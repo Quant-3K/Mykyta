@@ -1,0 +1,12 @@
+# Functional boundary study · registered before evaluation
+
+Question: can paid, limited interventions identify which anonymous channels are currently needed for telemetry, and does using this evidence to select upkeep preserve service after a route change?
+
+Scope: one simulated service. The investigator supplies the service, device grammar, alternative actions, test protocol, evidence thresholds and lifecycle. Mykyta receives neither the component roles nor a membership vector. Do not call the inferred set a physical body, subjective self or independently invented criterion.
+
+- New seeds 201 through 212. Each seed has a stable and a switching layout. In the latter the active route moves to the spare at cut 90 without a learner notification. Fresh histories, 180 cuts, 100 stock, capacity two. Use the Stage 3 active base. Count opportunities missed through depletion as failed.
+- All equipment arms have a supplied assembly policy and the same paid diagnostic opportunities. Adaptive uses revised evidence for upkeep. Frozen uses initial supported dependencies. None disables upkeep. Blanket services every worn accessible module. A separate absent arm skips assembly and diagnostic expense. Retain spendable closing stock separately from service.
+- Primary endpoint is verified telemetry packets over 90 scheduled opportunities. Compare adaptive against frozen and none by paired layout. Blanket tests whether identification is needed. Record upkeep and trial spend. Same opportunities do not imply identical trajectories.
+- Measure classification of separately testable channels just before the switch and at the end. Require an unresolved verdict for inaccessible, observationally exchangeable alternatives. Evaluate reclassification delay after switching. A missing or uninformative trial is not negative evidence.
+- Compare influence on a command port and dependence of service on channel availability separately. Use matched baseline and single-channel suspension in the simulator with common state, no live damage and a charged probe. Two consistent informative observations support a working verdict. On contradictory evidence withdraw the verdict and rebuild support.
+- Controls: permuted aliases, swapped hidden required twin with identical public feedback, disabled assembly, stale or forged requests, finite funding, persistence mid-probe and substitution of maintenance evidence at an unchanged decision. Report negative results. No external action, self-modifying code, or official lineage.

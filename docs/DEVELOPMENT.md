@@ -1,6 +1,6 @@
 # Stage 1 integration bench
 
-Status — planned. No official genesis.
+Status — steps 1–4 implemented for the [scripted bench](STAGE-1.md). Step 5 has a bounded accounting oracle. Target hardware qualification is pending. No official genesis.
 
 1. Define typed manifests, private and public records, event ordering and versioned integer resource units.
 2. Implement independent simulation, the proposal interface and a serialized authority. Require payment before effects and preserve unresolved claims.
