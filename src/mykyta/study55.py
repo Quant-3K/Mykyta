@@ -20,11 +20,11 @@ class Observer(Track):
             port = plant.active(self.m,s["plant"],t)
             self.ordinary_leak = before[port] <= 1
             self.last_role = port
-            if self.m.schema==55 and balance-s["stock"] > reserved:
+            if self.m.schema in (55,6) and balance-s["stock"] > reserved:
                 raise ValueError("Exposure under-reserved")
             if ev["action"] and ev["action"].startswith("service/"):
                 stats["targeted"] += 1
-        if self.m.schema==55 and cmd["op"]=="open" and t and s["phase"]=="ready":
+        if self.m.schema in (55,6) and cmd["op"]=="open" and t and s["phase"]=="ready":
             mem=s["inference"]
             if self.last_role not in mem["candidates"] or mem["role"] not in (None,self.last_role):
                 raise ValueError("Role mismatch")
@@ -58,6 +58,10 @@ def run(m,n):
             mem=s.get("inference",{})
             if s["guard"]["external"] or s["spent"]+s["stock"]!=m.stock+s["network"]["paid"]+s["earned"]:
                 raise ValueError("Policy or accounting mismatch")
+            if m.schema==6:
+                model=s["self_model"]
+                stats.update({k:model[k] for k in ("counts","scored","squared","misses","censored")})
+                stats["pending"]=int(model["pending"] is not None)
             return dict(seed=m.seed,profile=m.schema,rule=m.rule,fee=getattr(m,"fee",None),
                         start=m.stock,horizon=n,cut=s["cut"],seq=seq,digest=chain,
                         stock=s["stock"],spent=s["spent"],earned=s["earned"],paid=s["network"]["paid"],
@@ -65,7 +69,7 @@ def run(m,n):
                         tests=r.get("tests"),test_cost=r.get("cost"),released=r.get("released"),
                         exposed=r.get("exposed"),uncovered=r.get("uncovered"),overrides=r.get("changes"),
                         unknown=mem.get("unknown"),resolved=mem.get("resolved"),
-                        substitutions=s["guard"]["recoveries"],**(stats if m.schema==55 else dict(targeted=stats["targeted"])))
+                        substitutions=s["guard"]["recoveries"],**(stats if m.schema in (55,6) else dict(targeted=stats["targeted"])))
 
 
 def panel(seed):

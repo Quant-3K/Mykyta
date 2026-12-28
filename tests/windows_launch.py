@@ -51,12 +51,13 @@ if __name__ == "__main__":
         env = dict(os.environ, MYKYTA_NO_BROWSER="1", MYKYTA_UNATTENDED="1")
         launch("AUDIT.bat", project, env, 2, True)
         launch("START.bat", project, env, 0, True)
-        for name in ("STAGE2.bat", "STAGE3.bat", "STAGE4.bat", "STAGE5.bat", "STAGE55.bat", "MYKYTA.bat"):
+        for name in ("STAGE2.bat", "STAGE3.bat", "STAGE4.bat", "STAGE5.bat", "STAGE55.bat", "STAGE6.bat", "MYKYTA.bat"):
             launch(name, project, env, 0, False)
         launch("MYKYTA.bat", project, env, 1, False)
         launch("AUDIT.bat", project, env, 0, True)
         launch("AUDIT5.bat", project, env, 0, True)
         launch("AUDIT55.bat", project, env, 0, True)
+        launch("AUDIT6.bat", project, env, 0, True)
         launch("TEST.bat", project, env, 0, True)
         fallback = dict(env, PATH=os.pathsep.join([str(Path(sys.executable).parent),
                         os.path.join(os.environ["SystemRoot"], "System32")]))

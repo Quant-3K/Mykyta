@@ -1,0 +1,8 @@
+# Stage 6 • prospective protocol
+
+Before running profile 6, freeze these checks. Bench only. Keep profile 55 unchanged.
+
+1. Can observation of the admitted intervention change a future choice? Require a prospective next-leak prediction and matched ordinary versus targeted service alternatives before apply. Test positive and sham forks from identical state, ambiguous cases, substitution, missed forecasts and terminal censoring. No hidden inputs or retrospective correction. Fail on false definite attribution, hidden-state dependence of the proposal, replay disagreement, accounting or binding error.
+2. Can a probe pay for itself in the model? Compare inspection with both immediate action and one tick of free observation. Require a matched positive decision at price 1 and rejection at 4. Engineering choices are an eight-tick horizon, equal current candidate weights, static role and Beta(2,1) actuator prior per port. Evaluate predictive errors separately from identification.
+3. Does the whole organism benefit? Same seeds 601–606, 3000 cuts, stocks 100 and 20, profile 55 passive, active at prices 1 and 4, profile 6 at both prices. Also compare passive and 6 cheap under sham at stock 100. Restart halfway and replay all. Preserve early deaths. Within each live stratum require no fewer completed lives, no lower total public packet delivery and strictly higher total ending stock than both same-price active and passive for a benefit claim. Report losses and testing separately. No pooling or tuning. Probe savings alone do not count.
+4. Seed 201 profile 6 defaults, 30000 cuts with restart and replay for durability only. No general intelligence or open-world claim.

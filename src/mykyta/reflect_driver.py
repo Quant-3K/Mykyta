@@ -6,7 +6,9 @@ import sys
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     packet = json.load(sys.stdin)
-    if "fee" in packet:
+    if "self_model" in packet:
+        from src.mykyta.causal import propose
+    elif "fee" in packet:
         from src.mykyta.hypotheses import propose
     elif "experience" in packet:
         from src.mykyta.upkeep import propose
