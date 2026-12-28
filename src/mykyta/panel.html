@@ -4,9 +4,17 @@
 <style>
 *{box-sizing:border-box}body{background:#09171d;color:#edf6f3;font:16px system-ui;margin:auto;padding:24px;max-width:1120px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,footer,.muted{color:#a5bec5}header small{font:13px monospace;letter-spacing:2px}h1{font-size:clamp(23px,4vw,36px);margin:6px 0 20px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 15px}button,select{font:inherit;color:inherit;border:1px solid #3b5b66;background:#17303a;border-radius:10px;padding:10px 15px;cursor:pointer}button:hover{border-color:#91e4c1}button:disabled{opacity:.45;cursor:default}#play{color:#07291f;background:#90e8c4;font-weight:700}main,.stats{display:grid;gap:14px;grid-template-columns:1.1fr 1fr;margin:14px 0}.stats{grid-template-columns:repeat(4,1fr)}section{background:#10262f;padding:18px;border:1px solid #243f4a;border-radius:16px}strong{font-size:28px;display:block;font-variant-numeric:tabular-nums}#map{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:15px 0}.tile{display:grid;place-items:center;position:relative;background:#1c3640;border-radius:9px;aspect-ratio:1.2;color:#9ce6ca;font-weight:700}.tile small{position:absolute;top:4px;left:6px;font:11px monospace}.here{outline:2px solid #ffcf84;color:#ffcf84}.rich{background:#22554d}.fog{background:#0c1d24;color:#74949e}progress{width:100%;accent-color:#8aded1;margin:6px 0 15px}svg{width:100%;height:85px;margin:10px 0}td{padding:5px 0;border-top:1px solid #25414c;font-size:14px}table{width:100%;border-collapse:collapse}#status{color:#ffd691}footer{font:13px monospace;overflow-wrap:anywhere}label{font-size:14px}@media(max-width:760px){main{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}body{padding:12px}section{padding:12px}}
 </style>
-<header><div><small>QUANT-TRIKA / BENCH 02</small><h1>Mykyta Observatory</h1></div><nav><select id="speed" aria-label="Інтервал"><option value="1000">1 с</option><option value="250">0,25 с</option><option value="2000">2 с</option></select><button id="step">Один крок</button><button id="play">Запустити</button></nav></header>
+<header><div><small id="bench">QUANT-TRIKA / BENCH 02</small><h1>Mykyta Observatory</h1></div><nav><select id="speed" aria-label="Інтервал"><option value="1000">1 с</option><option value="250">0,25 с</option><option value="2000">2 с</option></select><button id="step">Один крок</button><button id="play">Запустити</button></nav></header>
 <div class="row"><span id="status" role="status">Підключення…</span><small id="meta"></small></div>
 <div class="stats" id="stats"></div>
+<section id="mind" hidden>
+<div class="row"><b>Прогнози та досвід</b><small id="mode"></small></div>
+<div class="stats" id="mindStats"></div>
+<div class="row"><b>Чи зникає ознака зношення?</b><small id="support"></small></div>
+<p id="effects"></p>
+<table><thead><tr style="text-align:left"><th>Прогноз</th><th>Перевірки</th><th>Модель</th><th>Базова</th></tr></thead><tbody id="loss"></tbody></table>
+<small>Середня квадратична помилка ймовірності. Менше — краще. Базова оцінка спирається на загальну частоту події.</small>
+<p id="recent"></p></section>
 <main><section><div class="row"><b>Карта світу</b><label><input type="checkbox" id="truth"> Стан симулятора</label></div><div id="map"></div><small id="legend"></small><p id="result"></p><small>Карта досвіду показує наслідки збору. Відомості можуть застарівати.</small></section>
 <section><h2>Стан компонентів · для спостерігача</h2><div id="health"></div><div class="row"><b>Запас ресурсу</b><small>Останні 60 кроків</small></div><svg viewBox="0 0 400 86" preserveAspectRatio="none"><polyline id="line" fill="none" stroke="#91e4c1" stroke-width="3"/></svg><h2>Журнал виконання</h2><table><tbody id="log"></tbody></table></section></main>
 <footer id="chain"></footer>
@@ -14,8 +22,23 @@
 const el=id=>document.getElementById(id), token=location.hash.slice(1);
 let running=false,busy=false,timer,data;
 const names={origin:'Старт',moved:'Переміщення',sampled:'Діагностика',serviced:'Ремонт',empty:'Джерело порожнє',loaded:'Ресурс зібрано',stalled:'Привід зупинено',idle:'Без дії',waited:'Очікування'};
+function reflect(m){
+ el('bench').textContent='QUANT-TRIKA / BENCH 03';
+ el('mind').hidden=false;
+ el('mode').textContent='Режим · '+data.mode;
+ const labels={move:'Зміна позиції',warning:'Попередження',loaded:'Успішний збір',low:'Зношення',clear:'Відновлення'};
+ const pending=m.skipped+(m.forecast?1:0);
+ el('mindStats').innerHTML=[['Оцінено кроків',m.evaluated],['Без оцінки',pending],['Змінено рішень',m.altered],['Пробні збори',m.explorations]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ const [a,b]=m.tables['clear/service']||[0,0], [c,d]=m.tables['clear/wait']||[0,0];
+ el('support').textContent=b<3||d<3?'Недостатньо спостережень':'Різниця частот '+((a/b-c/d)*100).toFixed(0)+' в. п.';
+ el('effects').textContent='Після ремонту — '+a+' з '+b+' · Після очікування — '+c+' з '+d;
+ el('loss').innerHTML=Object.entries(m.loss).map(([k,[x,y,n]])=>'<tr><td>'+labels[k]+'</td><td>'+n+'</td><td>'+(x/n).toFixed(3)+'</td><td>'+(y/n).toFixed(3)+'</td></tr>').join('');
+ const event=m.last;
+ el('recent').textContent=event?'Остання перевірка №'+event.cut+' · '+Object.entries(event.outcomes).map(([key,value])=>labels[key]+' '+Math.round(100*event.targets[key][1])+'% → '+(value?'так':'ні')).join(' · '):'Ще немає перевірених прогнозів';
+}
 function render(){
  const s=data.state,h=data.history,full=el('truth').checked,end=s.phase==='terminal';
+ if(s.memory)reflect(s.memory);
  if(end)running=false;
  el('play').disabled=end;el('step').disabled=end||running||busy;
  el('status').textContent=end?'Ресурс вичерпано':running?'Світ активний':'Пауза';

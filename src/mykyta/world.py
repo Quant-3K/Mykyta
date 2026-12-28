@@ -120,7 +120,7 @@ def tick(m, s, action):
         s["optics"] = max(0, s["optics"] - 1)
     for cell in s["sources"]:
         if (s["cut"] + cell + m.seed) % 9 == 0:
-            s["deposits"][cell] = min(2, s["deposits"][cell] + 1)
+            s["deposits"][cell] = min(getattr(m, 'capacity', 2), s["deposits"][cell] + 1)
     s.update(last=outcome, reserved=0, claim=None, phase="opening")
     return outcome
 

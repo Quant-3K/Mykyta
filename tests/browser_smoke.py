@@ -6,22 +6,30 @@ import tempfile
 from threading import Thread
 from src.mykyta.observatory import serve
 from src.mykyta.world import World
+from src.mykyta.reflect import Reflect
+from src.mykyta.mind import propose
+from src.mykyta.observatory import cycle
 
 
-def main():
+def main(bench):
     chrome = Path(sys.argv[1])
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        with World(":memory:") as w, serve(w, 0) as server:
+        with bench(":memory:") as w, serve(w, 0) as server:
+            if bench is Reflect:
+                for _ in range(4):
+                    cycle(w, propose)
             failures = []
             def check():
                 try:
                     args = [str(chrome), "--headless", "--disable-gpu", "--no-first-run",
                             "--user-data-dir=" + profile, "--virtual-time-budget=5000",
                             "--dump-dom", "http://" + server.host + "/#" + server.token]
-                    html = subprocess.check_output(args, timeout=35).decode("utf8")
+                    html = subprocess.check_output(args, timeout=55).decode("utf8")
                     markup = html.split("<script>", 1)[0]
                     cells = markup.count('<div class="tile ')
                     matched = "SHA-256 / " + w_digest in markup
+                    if bench is Reflect and ('BENCH 03' not in markup or '<strong>3</strong>' not in markup):
+                        raise RuntimeError("Reflection panel did not render")
                     if cells != 25 or not matched:
                         raise RuntimeError(f"Board cells={cells}, digest={matched}, size={len(html)}")
                     print("Chrome rendered 25 cells and current journal digest")
@@ -39,4 +47,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(World)
+    main(Reflect)

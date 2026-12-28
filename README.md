@@ -4,7 +4,18 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 2 world and Observatory](docs/STAGE-2.md). The exploratory policy is hand-designed. No official genesis.
+**Status** — [Stage 3 forecasts and intervention memory](docs/STAGE-3.md). Bench research only. No official genesis.
+
+## Open the Stage 3 Observatory
+
+Extract the ZIP and double-click **STAGE3.bat** with Python 3.11+ and the Windows Python launcher installed. Use **Один крок** or **Запустити**. To stop, pause and press Ctrl+C in the console. The new bench uses runs/reflect.sqlite. Reopening continues the same history. A fresh database is needed for different parameters.
+
+[Protocol fixed before the first evaluation](docs/STAGE-3-PROTOCOL.md) · [Earlier Stage 2 world](docs/STAGE-2.md)
+
+```powershell
+py -3 -m src.mykyta.stage3 --db runs/worldA.sqlite --capacity 1 --seed 41 --port 0
+py -3 -m src.mykyta.panel_study
+```
 
 ## Open the Stage 2 world
 
