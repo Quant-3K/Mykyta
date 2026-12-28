@@ -1,0 +1,107 @@
+"""One SQLite writer at a time. Private checkpoints and semantic replay."""
+from dataclasses import asdict
+import json
+import sqlite3
+
+from .model import Manifest, advance, digest, encode, initial, observe
+
+
+class Bench:
+    def __init__(self, path, manifest=None):
+        self.db = sqlite3.connect(path, isolation_level=None, timeout=10)
+        try:
+            self.db.execute("PRAGMA synchronous=FULL")
+            self.db.execute("BEGIN IMMEDIATE")
+            self.db.execute("CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL)")
+            self.db.execute("CREATE TABLE IF NOT EXISTS journal(seq INTEGER PRIMARY KEY, cmd TEXT, event TEXT, state TEXT, chain TEXT)")
+            row = self.db.execute("SELECT body FROM config").fetchone()
+            if not row:
+                if self.db.execute("SELECT COUNT(*) FROM journal").fetchone()[0]:
+                    raise ValueError("Missing run configuration")
+                self.m = manifest or Manifest()
+                body = asdict(self.m)
+                self.db.execute("INSERT INTO config VALUES(1,?)", (encode(body),))
+                self.db.execute("INSERT INTO journal VALUES(0,'{}','{}',?,?)",
+                                (encode(initial(self.m)), digest(body)))
+            else:
+                self.m = Manifest(**json.loads(row[0]))
+                if manifest is not None and self.m != manifest:
+                    raise ValueError("Manifest mismatch")
+            self.verify()
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            self.db.close()
+            raise
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.db.close()
+
+    def snapshot(self):
+        seq, state, chain = self.db.execute(
+            "SELECT seq,state,chain FROM journal ORDER BY seq DESC LIMIT 1"
+        ).fetchone()
+        return seq, json.loads(state), chain
+
+    def verify(self):
+        state = initial(self.m)
+        chain = digest(asdict(self.m))
+        count = 0
+        for seq, raw, event, checkpoint, stored in self.db.execute(
+                "SELECT * FROM journal ORDER BY seq"):
+            if seq != count:
+                raise ValueError("Journal gap")
+            if seq:
+                command = json.loads(raw)
+                actual = advance(self.m, state, command)
+                chain = digest([chain, seq, command, actual, state])
+                if encode(actual) != event:
+                    raise ValueError("Event mismatch")
+            elif raw != "{}" or event != "{}":
+                raise ValueError("Bad origin")
+            if encode(state) != checkpoint or chain != stored:
+                raise ValueError("Replay divergence")
+            count += 1
+        if not count:
+            raise ValueError("Missing origin")
+        return chain
+
+    def _commit(self, version, command, before_commit=None):
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            seq, state, prev = self.snapshot()
+            if seq != version:
+                raise ValueError("Stale version")
+            event = advance(self.m, state, command)
+            chain = digest([prev, seq + 1, command, event, state])
+            self.db.execute("INSERT INTO journal VALUES(?,?,?,?,?)",
+                            (seq + 1, encode(command), encode(event), encode(state), chain))
+            if before_commit:
+                before_commit()
+            self.db.commit()
+            return event
+        except BaseException:
+            self.db.rollback()
+            raise
+
+    def open_cut(self, version):
+        return self._commit(version, {"op": "open"})
+
+    def submit(self, version, body):
+        return self._commit(version, {"op": "propose", "body": body})
+
+    def apply(self, version, claim_id):
+        return self._commit(version, {"op": "apply", "claim": claim_id})
+
+    def step(self, driver):
+        seq, state, _ = self.snapshot()
+        if state["phase"] == "opening":
+            return self.open_cut(seq)
+        if state["phase"] == "ready":
+            return self.submit(seq, driver(asdict(observe(self.m, state))))
+        if state["phase"] == "terminal":
+            raise ValueError("Terminal run")
+        return self.apply(seq, state["claim"]["id"] if state["claim"] else None)
