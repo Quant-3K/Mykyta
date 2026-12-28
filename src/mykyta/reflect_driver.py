@@ -5,5 +5,9 @@ import sys
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from src.mykyta.mind import propose
-    print(json.dumps(propose(json.load(sys.stdin))))
+    packet = json.load(sys.stdin)
+    if "beliefs" in packet:
+        from src.mykyta.individuate import propose
+    else:
+        from src.mykyta.mind import propose
+    print(json.dumps(propose(packet)))
