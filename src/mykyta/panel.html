@@ -11,7 +11,7 @@
 <div class="row"><b>Самопідтримання · X / Y / Z</b><label><input id="seeRole" type="checkbox"> Показати роль у симуляторі</label></div>
 <div class="stats" id="parts"></div>
 <div class="row"><b id="hypothesis"></b><small id="exposure"></small></div>
-<p id="feedback"></p><small id="caution"></small>
+<p id="feedback"></p><small id="caution"></small><p id="causal" hidden></p>
 </section>
 <section hidden id="ports" style="margin-bottom:14px">
 <div class="row"><b>Функціональні межі · телеметрія</b><label><input type="checkbox" id="reveal"> Показати ролі симулятора</label></div>
@@ -86,7 +86,23 @@ function uncertainty(s){
  const status={unresolved:'причина невідома',necessary:'втручання запобігло витоку цього кроку',not_necessary:'цього кроку витоку не було б і без цільового ремонту',no_recovery:'витік залишився'};
  el('feedback').textContent=last?'Ремонт '+last.target+' на кроці '+last.cut+' · '+status[last.status]:'Цільовий ремонт ще не оцінено';
  const labels={uncovered:'відновлення не гарантоване',three:'запас на три відкриття',settlement:'очікування виплати',return:'шлях до наступного збору'};
- el('caution').textContent=(s.plant.rule==='active'?'Активна перевірка':'Пасивне спостереження')+(s.plant.live?'':' · імітація ремонту')+' · '+(r.last?labels[r.last.scope]+' · Потрібно '+r.last.required:'резерв ще не оцінено')+' · Рішень без покриття '+r.uncovered;
+ el('caution').textContent=(s.self_model?'Оцінка цінності перевірки':s.plant.rule==='active'?'Активна перевірка':'Пасивне спостереження')+(s.plant.live?'':' · імітація ремонту')+' · '+(r.last?labels[r.last.scope]+' · Потрібно '+r.last.required:'резерв ще не оцінено')+' · Рішень без покриття '+r.uncovered;
+}
+function causal(s){
+ const m=s.self_model,f=m.pending,l=m.last,box=el('causal');
+ el('bench').textContent='QUANT-TRIKA / BENCH 6';
+ box.hidden=false;
+ const parts=[];
+ if(f){
+   const pct=x=>(x/10).toFixed(1)+'%';
+   parts.push('Крок '+f.cut+' · виконано '+f.action+' · прогноз витоку за різних дій');
+   parts.push(Object.entries(f.forecasts).map(([a,v])=>a+' '+pct(v)).join(' / '));
+   parts.push('Найбільша очікувана економія від перевірки '+(Math.max(...Object.values(f.gain))/1000).toFixed(2)+' · ціна '+f.price);
+ }
+ if(l)parts.push('Крок '+l.cut+' · '+l.action+' · прогноз '+(l.probability/10)+'% · '+(l.observed?'був витік':'без витоку'));
+ parts.push('Відновлення / невдачі '+Object.entries(m.counts).map(([k,v])=>k+' '+v.join('/')).join(' · '));
+ parts.push('Перевірено прогнозів '+m.scored+' · помилок за порога 50% '+m.misses+' · без спостереження '+m.censored);
+ box.textContent=parts.join('  |  ');
 }
 function render(){
  const s=data.state,h=data.history,full=el('truth').checked,end=s.phase==='terminal';
@@ -97,7 +113,7 @@ function render(){
  el('status').textContent=end?'Ресурс вичерпано':running?'Світ активний':'Пауза';
  el('play').textContent=running?'Пауза':'Запустити';
  el('meta').textContent='Світ '+data.seed+' · Досліджено '+Object.keys(s.visits).length+' / 25';
- if(s.plant){maintenance(s.plant);if(s.inference)uncertainty(s);}
+ if(s.plant){maintenance(s.plant);if(s.inference)uncertainty(s);if(s.self_model)causal(s);}
  else if(s.guard){
   el("bench").textContent="QUANT-TRIKA / BENCH 4.6";
   const label={'unassessed':'ще не оцінено','three-openings':'резерв на три відкриття','renewal':'підтверджене відновлення','uncovered':'без гарантії'};

@@ -4,9 +4,11 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 5.5 · Viability, Uncertainty & Causal Repair](docs/STAGE-5.5.md). One platform with independent histories for profiles 1–5, 46 and 55. Research bench only. No official genesis.
+**Status** — [Stage 6 · Causal Self-Model](docs/STAGE-6.md). Independent histories for profiles 1–6, 46 and 55. The expensive diagnostic arm failed all 12 live runs. Research bench only. No official genesis.
 
 ## Start here
+
+For **Stage 6**, extract to a writable folder. Open **STAGE6.bat** on Windows with Python 3.11+ and press “Запустити”. Close the console before **AUDIT6.bat**. This uses a new runs/stage6.sqlite history. The [results and limitations](docs/STAGE-6.md) distinguish the autonomous policy from a separate external rescue experiment.
 
 For **Stage 5.5**, extract to a writable directory and open **STAGE55.bat** with Python 3.11+ on Windows. Press “Запустити”. The board separates possible roles, current diagnostic evidence and the last repair attribution. Close the server before running **AUDIT55.bat**. See the [contract, negative results and offline controls](docs/STAGE-5.5.md). No historical database is upgraded.
 
@@ -73,6 +75,8 @@ py -3 -m src.mykyta --db runs/demo.sqlite --cuts 0
 Use a new database filename for an independent run. Keep the database private.
 
 ## Start here
+
+For **Stage 6**, extract to a writable folder. Open **STAGE6.bat** on Windows with Python 3.11+ and press “Запустити”. Close the console before **AUDIT6.bat**. This uses a new runs/stage6.sqlite history. The [results and limitations](docs/STAGE-6.md) distinguish the autonomous policy from a separate external rescue experiment.
 
 For **Stage 5.5**, extract to a writable directory and open **STAGE55.bat** with Python 3.11+ on Windows. Press “Запустити”. The board separates possible roles, current diagnostic evidence and the last repair attribution. Close the server before running **AUDIT55.bat**. See the [contract, negative results and offline controls](docs/STAGE-5.5.md). No historical database is upgraded.
 
