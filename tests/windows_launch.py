@@ -59,6 +59,7 @@ if __name__ == "__main__":
         launch("AUDIT55.bat", project, env, 0, True)
         launch("AUDIT6.bat", project, env, 0, True)
         launch("AUDIT65.bat", project, env, 0, True)
+        launch("AUDIT66.bat", project, env, 0, True)
         launch("TEST.bat", project, env, 0, True)
         fallback = dict(env, PATH=os.pathsep.join([str(Path(sys.executable).parent),
                         os.path.join(os.environ["SystemRoot"], "System32")]))

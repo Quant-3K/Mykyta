@@ -1,0 +1,275 @@
+{
+  "651-656/100": {
+    "defer": {
+      "blocked_repairs": 0,
+      "divergences": 29,
+      "early_ambiguous": 0,
+      "earned": 29220,
+      "finished": 6,
+      "health": {
+        "0": 31,
+        "1": 9,
+        "2": 10,
+        "3": 4,
+        "6": 393
+      },
+      "kind": {
+        "ambiguous": 6,
+        "leak": 31,
+        "resolved": 410
+      },
+      "loss": 62,
+      "off_role": 20,
+      "origin": {
+        "base": 441,
+        "trial": 6
+      },
+      "other": 39241,
+      "packets": 9000,
+      "paid": 18000,
+      "spent": 41091,
+      "stock": 6729,
+      "target_cost": 1788,
+      "targeted": 447
+    },
+    "improved": true,
+    "original": {
+      "blocked_repairs": 0,
+      "divergences": 0,
+      "early_ambiguous": 838,
+      "earned": 29700,
+      "finished": 6,
+      "health": {
+        "0": 41,
+        "1": 9,
+        "2": 560,
+        "3": 17,
+        "4": 261,
+        "6": 53
+      },
+      "kind": {
+        "ambiguous": 844,
+        "leak": 41,
+        "resolved": 56
+      },
+      "loss": 82,
+      "off_role": 541,
+      "origin": {
+        "base": 935,
+        "trial": 6
+      },
+      "other": 38626,
+      "packets": 9000,
+      "paid": 18000,
+      "spent": 42472,
+      "stock": 5828,
+      "target_cost": 3764,
+      "targeted": 941
+    },
+    "passive": {
+      "blocked_repairs": 0,
+      "divergences": 0,
+      "early_ambiguous": 0,
+      "earned": 29652,
+      "finished": 6,
+      "health": {
+        "0": 28,
+        "1": 8,
+        "3": 377
+      },
+      "kind": {
+        "leak": 28,
+        "resolved": 385
+      },
+      "loss": 56,
+      "off_role": 11,
+      "origin": {
+        "base": 413
+      },
+      "other": 39282,
+      "packets": 9000,
+      "paid": 18000,
+      "spent": 40990,
+      "stock": 7262,
+      "target_cost": 1652,
+      "targeted": 413
+    },
+    "warning_vs_paired_benefit": {
+      "FP": 2,
+      "TP": 4
+    }
+  },
+  "651-656/20": {
+    "defer": {
+      "blocked_repairs": 9,
+      "divergences": 25,
+      "early_ambiguous": 0,
+      "earned": 24348,
+      "finished": 5,
+      "health": {
+        "0": 26,
+        "1": 8,
+        "2": 9,
+        "3": 3,
+        "6": 328
+      },
+      "kind": {
+        "ambiguous": 6,
+        "leak": 26,
+        "resolved": 342
+      },
+      "loss": 72,
+      "off_role": 18,
+      "origin": {
+        "base": 368,
+        "trial": 6
+      },
+      "other": 32799,
+      "packets": 7512,
+      "paid": 15024,
+      "spent": 34367,
+      "stock": 5125,
+      "target_cost": 1496,
+      "targeted": 374
+    },
+    "improved": true,
+    "original": {
+      "blocked_repairs": 9,
+      "divergences": 0,
+      "early_ambiguous": 737,
+      "earned": 24828,
+      "finished": 5,
+      "health": {
+        "0": 31,
+        "1": 7,
+        "2": 459,
+        "3": 17,
+        "4": 261,
+        "6": 25
+      },
+      "kind": {
+        "ambiguous": 743,
+        "leak": 31,
+        "resolved": 26
+      },
+      "loss": 82,
+      "off_role": 467,
+      "origin": {
+        "base": 794,
+        "trial": 6
+      },
+      "other": 32213,
+      "packets": 7512,
+      "paid": 15024,
+      "spent": 35495,
+      "stock": 4477,
+      "target_cost": 3200,
+      "targeted": 800
+    },
+    "passive": {
+      "blocked_repairs": 8,
+      "divergences": 0,
+      "early_ambiguous": 0,
+      "earned": 24648,
+      "finished": 5,
+      "health": {
+        "0": 23,
+        "1": 5,
+        "3": 315
+      },
+      "kind": {
+        "leak": 23,
+        "resolved": 320
+      },
+      "loss": 64,
+      "off_role": 8,
+      "origin": {
+        "base": 343
+      },
+      "other": 32845,
+      "packets": 7512,
+      "paid": 15024,
+      "spent": 34281,
+      "stock": 5511,
+      "target_cost": 1372,
+      "targeted": 343
+    },
+    "warning_vs_paired_benefit": {
+      "FP": 2,
+      "TN": 1,
+      "TP": 3
+    }
+  },
+  "661-666/100": {
+    "defer": {
+      "blocked_repairs": 0,
+      "divergences": 27,
+      "early_ambiguous": 0,
+      "earned": 29172,
+      "finished": 6,
+      "health": {
+        "0": 34,
+        "1": 11,
+        "2": 8,
+        "3": 5,
+        "6": 390
+      },
+      "kind": {
+        "ambiguous": 6,
+        "leak": 34,
+        "resolved": 408
+      },
+      "loss": 68,
+      "off_role": 22,
+      "origin": {
+        "base": 442,
+        "trial": 6
+      },
+      "other": 39220,
+      "packets": 9000,
+      "paid": 18000,
+      "spent": 41080,
+      "stock": 6692,
+      "target_cost": 1792,
+      "targeted": 448
+    },
+    "improved": true,
+    "original": {
+      "blocked_repairs": 0,
+      "divergences": 0,
+      "early_ambiguous": 871,
+      "earned": 29616,
+      "finished": 6,
+      "health": {
+        "0": 54,
+        "1": 11,
+        "2": 709,
+        "3": 5,
+        "4": 157,
+        "6": 55
+      },
+      "kind": {
+        "ambiguous": 877,
+        "leak": 54,
+        "resolved": 60
+      },
+      "loss": 108,
+      "off_role": 592,
+      "origin": {
+        "base": 985,
+        "trial": 6
+      },
+      "other": 38575,
+      "packets": 9000,
+      "paid": 18000,
+      "spent": 42647,
+      "stock": 5569,
+      "target_cost": 3964,
+      "targeted": 991
+    },
+    "warning_vs_paired_benefit": {
+      "FP": 1,
+      "TP": 5
+    }
+  }
+}
