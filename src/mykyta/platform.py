@@ -20,7 +20,13 @@ def main():
     parser.add_argument("--cuts", type=int, default=100)
     parser.add_argument("--batch", type=int, default=32)
     parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--stock", type=int)
+    parser.add_argument("--require-policy", action="store_true")
     args = parser.parse_args()
+    if args.require_policy and args.action != "audit":
+        parser.error("--require-policy is for full audit")
+    if args.stock is not None and (args.action != "new" or args.profile != 46):
+        parser.error("Use --stock with new --profile 46")
     start = time.monotonic()
     if args.action != "new" and not args.db.is_file() and args.action != "open":
         parser.error(f"Missing history: {args.db}. Start MYKYTA.bat first or specify an existing database.")
@@ -38,7 +44,7 @@ def main():
     if create:
         if args.action == "open" and args.profile == 1:
             parser.error("Profile 1 is headless. Use new then run.")
-        params = {}
+        params = {} if args.stock is None else {"stock": args.stock}
         if args.seed is not None:
             if args.profile == 1:
                 parser.error("No seed in profile 1")
@@ -59,7 +65,15 @@ def main():
         if args.action == "run":
             t.run(args.cuts, args.batch)
         seq,s,chain = t.snapshot()
-        print(json.dumps(dict(profile=t.m.schema, run=t.m.run, seq=seq, cut=s["cut"],
+        details = {}
+        if t.m.schema == 46:
+            details.update(guard=s["guard"], meter=s["meter"], revision=t.m.revision)
+        if args.require_policy:
+            if t.m.schema != 46:
+                parser.error("Policy comparison requires profile 46")
+            if s["guard"]["external"]:
+                parser.error("History contains divergent proposals")
+        print(json.dumps(dict(**details, profile=t.m.schema, run=t.m.run, seq=seq, cut=s["cut"],
             phase=s["phase"],stock=s["stock"],spent=s["spent"],digest=chain,
             checkpoints=t.db.execute("SELECT COUNT(*) FROM points").fetchone()[0],
             bytes=args.db.stat().st_size,seconds=round(time.monotonic()-start,3),

@@ -67,6 +67,11 @@ function render(){
  el('status').textContent=end?'Ресурс вичерпано':running?'Світ активний':'Пауза';
  el('play').textContent=running?'Пауза':'Запустити';
  el('meta').textContent='Світ '+data.seed+' · Досліджено '+Object.keys(s.visits).length+' / 25';
+ if(s.guard){
+  el("bench").textContent="QUANT-TRIKA / BENCH 4.6";
+  const label={'unassessed':'ще не оцінено','three-openings':'резерв на три відкриття','renewal':'підтверджене відновлення','uncovered':'без гарантії'};
+  el('meta').textContent+=' · 4.6 · Останнє рішення: '+label[s.guard.coverage]+' · Заміни: '+s.guard.recoveries+' · Розбіжності: '+s.guard.external;
+ }
  el('stats').innerHTML=[['Крок',s.cut],['Запас',s.stock],['У дорозі',s.pending.length*12+(s.network?.pending||0)],['Ремонти',s.repairs]].map(([k,v])=>'<section><small>'+k+'</small><strong>'+v+'</strong></section>').join('');
  el('map').innerHTML=s.deposits.map((n,i)=>{
  const t=s.trials[i],here=s.cell===i,rich=full?n:t?.hits,mark=full?(n?'◆ '+n:'·'):t?(t.hits?'✓ '+t.hits:'×'):s.visits[i]?'·':'?';
