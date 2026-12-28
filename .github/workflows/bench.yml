@@ -1,7 +1,7 @@
 name: Bench verification
 on:
   push:
-    branches: [main, 'stage-1/bench']
+    branches: [main, 'stage-1/bench', 'stage-2/world']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,3 +17,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - name: Validate dashboard JavaScript
+        shell: pwsh
+        run: |
+          $html = Get-Content src/mykyta/panel.html -Raw
+          $script = ($html -split '<script>')[1] -split '</script>'
+          Set-Content -Path "$env:RUNNER_TEMP/panel.js" -Value $script[0]
+          node --check "$env:RUNNER_TEMP/panel.js"
+      - name: Chrome board smoke check
+        run: python -m tests.browser_smoke "C:\Program Files\Google\Chrome\Application\chrome.exe"
