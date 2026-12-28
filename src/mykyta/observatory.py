@@ -13,8 +13,9 @@ from .world import World, WorldConfig
 
 
 def isolated(view):
+    script = "reflect_driver.py" if "observation" in view else "explorer.py"
     with tempfile.TemporaryDirectory() as folder:
-        r = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve().with_name("explorer.py"))],
+        r = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve().with_name(script))],
                            cwd=folder, text=True, input=json.dumps(view), capture_output=True,
                            timeout=10, check=True)
     return json.loads(r.stdout)
@@ -85,9 +86,13 @@ def serve(world, port):
     return http
 
 
-def main():
+def main(reflective=False):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--db", type=Path, default=Path("runs/world.sqlite"))
+    parser.add_argument("--db", type=Path, default=Path("runs/reflect.sqlite" if reflective else "runs/world.sqlite"))
+    if reflective:
+        parser.add_argument("--capacity", type=int, choices=(1, 2))
+        parser.add_argument("--mode", choices=("active", "shadow", "original", "masked"))
+        parser.add_argument("--stream", type=int)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--cuts", type=int)
     parser.add_argument("--port", type=int, default=8080)
@@ -95,7 +100,15 @@ def main():
     if args.cuts is not None and args.cuts < 0:
         parser.error("Expected nonnegative cuts")
     args.db.parent.mkdir(parents=True, exist_ok=True)
-    with World(args.db, WorldConfig(seed=args.seed) if args.seed is not None else None) as w:
+    bench = World
+    config = WorldConfig(seed=args.seed) if args.seed is not None else None
+    if reflective:
+        from .reflect import Config, Reflect
+        bench = Reflect
+        kwargs = {key: vars(args)[key] for key in ("seed", "capacity", "stream", "mode")
+                  if vars(args)[key] is not None}
+        config = Config(**kwargs) if kwargs else None
+    with bench(args.db, config) as w:
         if args.cuts is not None:
             for _ in range(args.cuts):
                 if cycle(w)["phase"] == "terminal":
