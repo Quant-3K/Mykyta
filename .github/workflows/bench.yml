@@ -1,7 +1,7 @@
 name: Bench verification
 on:
   push:
-    branches: [main, 'stage-1/bench', 'stage-2/world', 'stage-3/reflection', 'stage-4/boundaries', 'stage-4.5/integration', 'stage-4.6/conformance', 'stage-5/endogenous-maintenance', 'stage-5.5/uncertainty', 'stage-6/causal-self-model', 'stage-6.5/endogenous-exploration', 'stage-6.6/integrated-audit', 'stage-7/functional-reflection']
+    branches: [main, 'stage-1/bench', 'stage-2/world', 'stage-3/reflection', 'stage-4/boundaries', 'stage-4.5/integration', 'stage-4.6/conformance', 'stage-5/endogenous-maintenance', 'stage-5.5/uncertainty', 'stage-6/causal-self-model', 'stage-6.5/endogenous-exploration', 'stage-6.6/integrated-audit', 'stage-7/functional-reflection', 'stage-7.5/fundamental-audit']
   workflow_dispatch:
 permissions:
   contents: read

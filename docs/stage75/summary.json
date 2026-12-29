@@ -1,0 +1,142 @@
+{
+  "100": {
+    "paired_stock_vs_B": [
+      -76,
+      0,
+      63,
+      -11,
+      -127,
+      -119
+    ],
+    "reflective": {
+      "divergent": 0,
+      "finished": 6,
+      "loss": 66,
+      "packets": 9000,
+      "stock": 6973,
+      "targeted": 449
+    },
+    "review_scores": [
+      {
+        "A": 0,
+        "B": 6,
+        "always_B_hits": 4,
+        "calls": 6,
+        "hits": 4,
+        "hold": 0
+      },
+      {
+        "A": 3,
+        "B": 3,
+        "always_B_hits": 6,
+        "calls": 6,
+        "hits": 3,
+        "hold": 0
+      },
+      {
+        "A": 2,
+        "B": 1,
+        "always_B_hits": 3,
+        "calls": 3,
+        "hits": 1,
+        "hold": 3
+      },
+      {
+        "A": 2,
+        "B": 3,
+        "always_B_hits": 4,
+        "calls": 5,
+        "hits": 4,
+        "hold": 1
+      }
+    ],
+    "scheduled_A": {
+      "divergent": 0,
+      "finished": 6,
+      "loss": 102,
+      "packets": 9000,
+      "stock": 6331,
+      "targeted": 520
+    },
+    "scheduled_B": {
+      "divergent": 98,
+      "finished": 6,
+      "loss": 46,
+      "packets": 9000,
+      "stock": 7243,
+      "targeted": 428
+    },
+    "selection_advantage": false
+  },
+  "20": {
+    "paired_stock_vs_B": [
+      81,
+      -131,
+      128,
+      0,
+      41,
+      -19
+    ],
+    "reflective": {
+      "divergent": 0,
+      "finished": 6,
+      "loss": 56,
+      "packets": 8984,
+      "stock": 6784,
+      "targeted": 446
+    },
+    "review_scores": [
+      {
+        "A": 0,
+        "B": 5,
+        "always_B_hits": 3,
+        "calls": 5,
+        "hits": 3,
+        "hold": 1
+      },
+      {
+        "A": 1,
+        "B": 4,
+        "always_B_hits": 5,
+        "calls": 5,
+        "hits": 5,
+        "hold": 1
+      },
+      {
+        "A": 4,
+        "B": 1,
+        "always_B_hits": 5,
+        "calls": 5,
+        "hits": 0,
+        "hold": 1
+      },
+      {
+        "A": 3,
+        "B": 2,
+        "always_B_hits": 2,
+        "calls": 5,
+        "hits": 2,
+        "hold": 1
+      }
+    ],
+    "scheduled_A": {
+      "divergent": 0,
+      "finished": 6,
+      "loss": 102,
+      "packets": 8984,
+      "stock": 6191,
+      "targeted": 520
+    },
+    "scheduled_B": {
+      "divergent": 132,
+      "finished": 6,
+      "loss": 46,
+      "packets": 8984,
+      "stock": 6684,
+      "targeted": 428
+    },
+    "selection_advantage": true
+  },
+  "ledger_rows": 461,
+  "without_fields": 36
+}

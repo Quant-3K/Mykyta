@@ -34,12 +34,29 @@ def better(a,b):
 
 
 def report(rows):
+    try:
+        return _report(rows)
+    except (KeyError,TypeError,IndexError) as exc:
+        raise ValueError("Malformed Stage 6.6 evidence") from exc
+
+
+def _report(rows):
     old = {(r["seed"],r["start"],r["arm"]):r for r in read(DOCS/"stage65/panel.jsonl")
            if r["price"]==4 and r["live"]}
     lives = {(r["seed"],r["start"],r["arm"]):r for r in rows if r["arm"]!="fork"}
     forks = {(r["cut_override"],r["request"]):r for r in rows if r["arm"]=="fork"}
     check(len(rows)==60 and len(lives)==48 and len(forks)==12,"Incomplete or duplicate rows")
     for r in rows:
+        check(all(type(r[k]) is int and r[k]>=0 for k in (
+            "cut","targeted","divergences","off_role","early_ambiguous","blocked_repairs",
+            "stock","spent","loss","earned","paid","packets")), "Negative or invalid measure")
+        check(r["cut"]<=3000 and r["off_role"]<=r["targeted"]<=r["cut"]
+              and r["early_ambiguous"]<=r["kind"].get("ambiguous",0)
+              and r["blocked_repairs"]<=r["cut"] and r["divergences"]<=r["cut"]
+              and r["loss"]==r["meter"]["loss"]/1000
+              and r["spent"]>=r["loss"]+4*r["targeted"],"Inconsistent counts")
+        check(all(type(v) is int and v>=0 for k in ("kind","origin","health","meter")
+                  for v in r[k].values()),"Negative partition")
         check(r["start"]+r["earned"]+r["paid"]==r["stock"]+r["spent"]
               and sum(r["meter"].values())==1000*r["spent"],"Accounting")
         check(all(sum(r[f].values())==r["targeted"] for f in ("origin","kind","health")),
