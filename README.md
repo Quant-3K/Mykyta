@@ -4,9 +4,11 @@
 
 Mykyta is a local-first research project studying whether a persistent digital organism can discover its own functional dependencies and maintain them under resource constraints.
 
-**Status** — [Stage 7 · Functional Self-Reflection](docs/STAGE-7.md). Independent profiles 1–7, 46, 55 and 65. Research bench only. No official genesis.
+**Status** — [Stage 7.5 · Fundamental QT conformance audit](docs/STAGE-7.5.md). Independent profiles 1–7, 46, 55 and 65. Research bench only. No official genesis.
 
 ## Start here
+
+For **Stage 7.5**, extract the archive and run **AUDIT75.bat** with Python 3.11+ on Windows. It checks stored evidence and integrity only. The [audit](docs/STAGE-7.5.md) explains the mixed result against matched controls and full replication. Stage 7 remains experimental.
 
 For **Stage 7**, extract into a writable folder and double-click **STAGE7.bat** with Python 3.11+ on Windows. Press “Запустити”. The first comparison appears after 513 steps. Close the server before **AUDIT7.bat**. The [study and controls](docs/STAGE-7.md) include a faster command-line route. No previous history is upgraded.
 
@@ -81,6 +83,8 @@ py -3 -m src.mykyta --db runs/demo.sqlite --cuts 0
 Use a new database filename for an independent run. Keep the database private.
 
 ## Start here
+
+For **Stage 7.5**, extract the archive and run **AUDIT75.bat** with Python 3.11+ on Windows. It checks stored evidence and integrity only. The [audit](docs/STAGE-7.5.md) explains the mixed result against matched controls and full replication. Stage 7 remains experimental.
 
 For **Stage 6.6**, run **AUDIT66.bat** on Windows with Python 3.11+ to check the published evidence and display the comparison. The [audit report](docs/STAGE-6.6.md) includes instructions for a fresh offline replication. This release keeps the existing controllers and histories intact. STAGE65.bat still launches the organism.
 

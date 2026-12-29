@@ -1,5 +1,7 @@
 # Stage 7 · Functional Self-Reflection
 
+> **28 December 2026 — [Stage 7.5 audit](STAGE-7.5.md).** The original B comparator ran throughout life. With the same trial schedule, fixed B beats the selector at stock 100 and loses at 20. The original use test stands. General superiority and formation remain unestablished.
+
 [Registered protocol](STAGE-7-PROTOCOL.md) · [Replay summaries and branch evidence](stage7/panel.jsonl) · [Computed criteria](stage7/summary.json) · [Stage 6.6 audit](STAGE-6.6.md)
 
 **Decision.** The mechanism passes the registered use test in both starting-stock strata. The first-choice prediction criterion fails in both. Keep the profile experimental. The supplied mechanism acquires comparative observations and uses them. The evidence does not demonstrate the full causal contract for functional self-reflection.

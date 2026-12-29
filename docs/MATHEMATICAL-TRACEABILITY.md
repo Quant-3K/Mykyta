@@ -1,5 +1,6 @@
 # Working source map
 
+See the [Stage 7.5 conformance register](stage75/CONFORMANCE.md) for the stage inventory and UO obligations.
 This summary does not replace the original source register. The Stage 0 audit reported 39 of 40 UO parents matched, with the unused earlier EX-1 draft outstanding.
 
 | Source | Responsibility |
